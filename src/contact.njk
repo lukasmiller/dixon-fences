@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+title: Contact
+description: Get in touch with Dixon’s Quality Fences about a fence installation, replacement, repair, or removal project in the Pensacola area.
+permalink: /contact/
+---
+{% set eyebrow = "Let’s get started" %}
+{% set heading = "Tell us a little about your project." %}
+{% set intro = "A few details will help us understand what you’re looking for. This sample form is a front-end placeholder and does not send or store submissions yet." %}
+{% set breadcrumb = true %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-copy"><p class="eyebrow">Get in touch</p><h2>What are you<br><em>looking to build?</em></h2><p class="lead">Whether you have a clear plan or are just starting to explore options, we’d be glad to hear what you have in mind.</p>
+      <div class="contact-method"><span>✉</span><div><small>Email</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
+      <div class="contact-method"><span>⌖</span><div><small>Based in</small><strong>{{ site.location }}</strong><p>{{ site.serviceArea }}</p></div></div>
+      <div class="contact-note"><strong>A helpful first message includes:</strong><ul><li>Your project location</li><li>New installation, repair, replacement, or removal</li><li>Any photos or rough measurements you have</li></ul></div>
+    </div>
+    <form class="contact-form" id="project-form">
+      <div class="form-heading"><span>PROJECT INQUIRY</span><p>Share the basics. We can refine the details later.</p></div>
+      <div class="form-grid">
+        <label>Your name<input type="text" name="name" placeholder="Name" autocomplete="name"></label>
+        <label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
+        <label>Phone (optional)<input type="tel" name="phone" placeholder="(555) 555-5555" autocomplete="tel"></label>
+        <label>Project type<select name="project"><option value="">Choose a project type</option><option>New fence installation</option><option>Fence replacement</option><option>Fence repair</option><option>Fence removal</option><option>Not sure yet</option></select></label>
+        <label class="full-field">Project location<input type="text" name="location" placeholder="City or ZIP code" autocomplete="address-level2"></label>
+        <label class="full-field">Tell us about the project<textarea name="message" rows="5" placeholder="What are you hoping to accomplish?"></textarea></label>
+      </div>
+      <button class="button button-primary" type="submit">Preview inquiry <span>→</span></button>
+      <p class="form-disclaimer" id="form-status" role="status">Demo only: this form is not connected to an email service and will not submit your information.</p>
+    </form>
+  </div>
+</section>

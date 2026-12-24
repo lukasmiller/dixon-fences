@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+---
+{% set eyebrow = project.type %}
+{% set heading = project.title %}
+{% set intro = project.intro %}
+{% set breadcrumb = true %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container project-detail">
+    <div class="project-detail-image"><img src="{{ project.image }}" alt="{{ project.imageAlt }}"></div>
+    <div class="project-detail-copy">
+      <div class="portfolio-disclaimer compact"><span>Concept example</span><p>{{ project.note }}</p></div>
+      <p class="eyebrow">The project brief</p><h2>The idea behind<br><em>the design.</em></h2>
+      <h3>The challenge</h3><p>{{ project.challenge }}</p>
+      <h3>The approach</h3><p>{{ project.approach }}</p>
+      <div class="project-spec"><span>Concept direction</span><strong>{{ project.materials }}</strong></div>
+      <a class="button button-primary" href="/contact/">Discuss a project like this <span>→</span></a>
+    </div>
+  </div>
+  <div class="container project-back"><a class="underlined-link" href="/projects/">← Back to project concepts</a></div>
+</section>

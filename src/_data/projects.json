@@ -1,0 +1,41 @@
+[
+  {
+    "title": "A private backyard retreat",
+    "slug": "backyard-privacy-fence",
+    "type": "Residential · Privacy concept",
+    "category": "residential",
+    "intro": "A warm, clean-lined privacy fence that turns an exposed backyard into a more comfortable place to unwind.",
+    "challenge": "The brief: create a defined outdoor space with a consistent appearance, practical gate access, and a little more separation from neighboring properties.",
+    "approach": "The concept pairs a classic vertical-board privacy style with a simple, uncluttered layout. The emphasis is on consistent spacing, a strong visual line, and access that feels natural rather than like an afterthought.",
+    "image": "/assets/img/about/main_image.jpg",
+    "imageAlt": "Wood privacy fence enclosing a backyard with a storage shed.",
+    "materials": "Illustrative wood privacy-fence concept",
+    "note": "Illustrative portfolio example only — not a verified Dixon’s Quality Fences installation."
+  },
+  {
+    "title": "A polished property boundary",
+    "slug": "classic-boundary-fence",
+    "type": "Residential · Curb appeal concept",
+    "category": "residential",
+    "intro": "A defined property line can add structure and a finished feel without making the home feel closed in.",
+    "challenge": "The brief: establish a clear boundary while keeping the front of the property welcoming and visually open.",
+    "approach": "This concept explores a lower-profile boundary treatment with a balanced rhythm and clean transitions. The final material and height would be selected around the property, local requirements, and the owner’s priorities.",
+    "image": "/assets/img/about/about_1.jpg",
+    "imageAlt": "Wood privacy fence running alongside a raised coastal-style home.",
+    "materials": "Illustrative boundary-fence concept",
+    "note": "Illustrative portfolio example only — not a verified Dixon’s Quality Fences installation."
+  },
+  {
+    "title": "Secure access for a working property",
+    "slug": "commercial-access-fencing",
+    "type": "Commercial · Access concept",
+    "category": "commercial",
+    "intro": "A practical perimeter should make a property easier to manage, with access points that work for the people using them every day.",
+    "challenge": "The brief: define a working area, make entry points clear, and balance security needs with dependable day-to-day access.",
+    "approach": "The concept focuses on a straightforward perimeter, durable-looking lines, and a gate location that supports the flow of the site. Commercial projects should be scoped around actual use, site conditions, and applicable requirements.",
+    "image": "/assets/img/about/about_2.jpg",
+    "imageAlt": "Wood privacy fence bordering a raised home and lawn.",
+    "materials": "Illustrative commercial perimeter concept",
+    "note": "Illustrative portfolio example only — not a verified Dixon’s Quality Fences installation."
+  }
+]

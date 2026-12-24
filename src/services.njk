@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Services
+description: Explore fence installation, replacement, repair, and removal services from Dixon’s Quality Fences in the Pensacola area.
+permalink: /services/
+---
+{% set eyebrow = "How we can help" %}
+{% set heading = "The right fence for the way you live and work." %}
+{% set intro = "From a brand-new installation to a repair that gives an existing fence more life, the goal is always the same: a solution that makes sense for your property." %}
+{% set breadcrumb = true %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container narrow-intro"><p class="eyebrow">Our services</p><h2>Start with what your property needs.</h2><p class="lead">Every project is different. Explore the service areas below, then get in touch to talk through your situation.</p></div>
+  <div class="container service-list">
+    {% for service in services %}
+    <article class="service-row">
+      <span class="service-row-number">0{{ loop.index }}</span>
+      <div><p class="eyebrow">{{ service.eyebrow }}</p><h2>{{ service.title }}</h2><p>{{ service.summary }}</p><a class="underlined-link" href="/services/{{ service.slug }}/">Explore {{ service.title | lower }} <span>→</span></a></div>
+      <div class="service-row-art" aria-hidden="true"><span>{% if loop.index == 1 %}▥{% elif loop.index == 2 %}↻{% elif loop.index == 3 %}⌁{% else %}▤{% endif %}</span></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

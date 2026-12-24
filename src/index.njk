@@ -1,0 +1,136 @@
+---
+layout: layouts/base.njk
+title: Home
+description: Fence installation, replacement, repairs, and removal around Pensacola, Florida. Explore the services and start a conversation with Dixon’s Quality Fences.
+permalink: /
+---
+<section class="hero">
+  <div class="hero-image" role="img" aria-label="Fence and outdoor property setting"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-content">
+    <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Pensacola, Florida & surrounding areas</p>
+    <h1>Good fences.<br><em>Great workmanship.</em></h1>
+    <p class="hero-copy">A fence should do more than mark a line. It should make your property feel more private, more secure, and more like yours.</p>
+    <div class="hero-actions">
+      <a class="button button-accent" href="/contact/">Talk about your project <span aria-hidden="true">→</span></a>
+      <a class="text-link text-link-light" href="/services/">Explore our services <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-proof">
+      <span><b>01</b> Thoughtful planning</span>
+      <span><b>02</b> Quality-focused work</span>
+      <span><b>03</b> Clear communication</span>
+    </div>
+  </div>
+  <div class="hero-side-label">DIXON’S QUALITY FENCES · NORTHWEST FLORIDA</div>
+</section>
+
+<section class="intro-band">
+  <div class="container intro-band-inner">
+    <p>Built around what matters to you.</p>
+    <span>From a single repair to a complete new fence, start with a conversation about your property and priorities.</span>
+  </div>
+</section>
+
+<section class="section section-about">
+  <div class="container split-layout">
+    <div class="about-visual">
+      <img class="about-main-image" src="/assets/img/about/main_image.jpg" alt="Wood privacy fence enclosing a backyard with a storage shed." loading="lazy">
+      <div class="image-note"><span>Details matter.<br><strong>From the first post to the final gate.</strong></span></div>
+      <div class="vertical-caption">QUALITY IS IN THE DETAILS</div>
+    </div>
+    <div class="section-copy">
+      <p class="eyebrow">A little about us</p>
+      <h2>More than a fence.<br><em>A better way to use your space.</em></h2>
+      <p class="lead">The right fence changes how a property looks, feels, and functions.</p>
+      <p>Whether you want a little more privacy at home, a clear boundary around a business, or a repair that helps an existing fence do its job again, the details make the difference.</p>
+      <p>Dixon’s Quality Fences is focused on dependable service, practical recommendations, and workmanship that respects your property.</p>
+      <a class="underlined-link" href="/about/">Get to know Dixon’s <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section services-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">What we do</p><h2>Fencing solutions,<br><em>from start to finish.</em></h2></div>
+      <p>Whether you’re starting fresh or fixing what’s already there, we’ll help you find the right next step for your property.</p>
+    </div>
+    <div class="service-grid">
+      {% for service in services %}
+      <article class="service-card">
+        <div class="service-number">0{{ loop.index }}</div>
+        <div class="service-icon" aria-hidden="true">{% if service.icon == "fence" %}▥{% elif service.icon == "refresh" %}↻{% elif service.icon == "wrench" %}⌁{% else %}▤{% endif %}</div>
+        <p class="eyebrow">{{ service.eyebrow }}</p>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.summary }}</p>
+        <a class="card-link" href="/services/{{ service.slug }}/">Explore service <span>→</span></a>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="section-end-link"><a class="underlined-link" href="/services/">View all services <span>→</span></a></div>
+  </div>
+</section>
+
+<section class="section philosophy-section">
+  <div class="container philosophy-layout">
+    <div class="philosophy-heading">
+      <p class="eyebrow eyebrow-light">The Dixon’s difference</p>
+      <h2>Good work is<br><em>never an accident.</em></h2>
+      <p>It comes from listening, planning, and caring about the finished result.</p>
+    </div>
+    <div class="principles">
+      <article><span>01</span><div><h3>Listen first</h3><p>Understand how you want the space to look and work before recommending a solution.</p></div></article>
+      <article><span>02</span><div><h3>Plan the details</h3><p>Think through layout, access, grade, materials, and the details that make a fence feel complete.</p></div></article>
+      <article><span>03</span><div><h3>Respect your property</h3><p>Approach the job with care, communicate clearly, and leave the site in good order.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section projects-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Ideas in practice</p><h2>Imagine what’s<br><em>possible.</em></h2></div>
+      <p>Explore a few sample project directions—from backyard privacy to practical commercial access. These are concept examples, ready to be replaced with real project stories.</p>
+    </div>
+    <div class="project-grid">
+      {% for project in projects %}
+      <a class="project-card" href="/projects/{{ project.slug }}/">
+        <div class="project-image">
+          <img src="{{ project.image }}" alt="{{ project.imageAlt }}" loading="lazy">
+          <span class="project-open" aria-hidden="true">↗</span>
+          <span class="concept-tag">Concept example</span>
+        </div>
+        <div class="project-meta"><span>{{ project.type }}</span><span>0{{ loop.index }}</span></div>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.intro }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="section-end-link"><a class="underlined-link" href="/projects/">Explore project concepts <span>→</span></a></div>
+  </div>
+</section>
+
+<section class="section testimonial-section">
+  <div class="container testimonial-layout">
+    <div><p class="eyebrow">What a great experience should feel like</p><h2>Clear communication.<br><em>Work you feel good about.</em></h2></div>
+    <div class="testimonial-placeholder">
+      <div class="quote-mark">“</div>
+      <blockquote>Replace this space with a real customer story. The strongest testimonials describe the customer’s project, what mattered to them, and how the experience went.</blockquote>
+      <p class="quote-credit">— Sample testimonial prompt <span>Owner to replace before publishing</span></p>
+      <div class="quote-progress"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq-section">
+  <div class="container faq-layout">
+    <div class="faq-intro"><p class="eyebrow">Good questions</p><h2>Before you<br><em>get started.</em></h2><p>A few helpful starting points. Every property is different, so the best answers begin with the details of your project.</p><a class="underlined-link" href="/contact/">Ask us something else <span>→</span></a></div>
+    <div class="faq-list">
+      <details><summary>Do you work on residential and commercial properties?</summary><p>The site is designed to represent both. Confirm the exact project types Dixon’s currently takes on with the owner.</p></details>
+      <details><summary>Can you repair a fence instead of replacing it?</summary><p>Sometimes. The condition of the posts, rails, panels, and surrounding sections will help determine whether a targeted repair is a sensible option.</p></details>
+      <details><summary>Can you remove an old fence?</summary><p>Fence removal is presented as a service option. Confirm what materials, disposal arrangements, and site conditions the company can accommodate.</p></details>
+      <details><summary>What areas do you serve?</summary><p>The current draft describes a service area of approximately 50 miles around Pensacola, including parts of Northwest Florida and southern Alabama. Please confirm the exact coverage with the owner.</p></details>
+      <details><summary>How do I get an estimate?</summary><p>Use the contact page to share your location, the type of fence you have in mind, and any timing or access considerations. The form is a non-submitting design stub for now.</p></details>
+    </div>
+  </div>
+</section>

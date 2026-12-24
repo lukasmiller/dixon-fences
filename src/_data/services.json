@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Fence installation",
+    "slug": "fence-installation",
+    "eyebrow": "Start with the right foundation",
+    "summary": "A well-planned fence brings privacy, security, and a finished look to your property. We help you think through the layout, materials, gates, and details before installation begins.",
+    "detail": "From defining a backyard to securing a business property, the right installation starts with understanding how the space needs to work. We plan for access, grade changes, gate placement, and the look you want—then focus on straight lines, solid posts, and clean finishing details.",
+    "icon": "fence",
+    "features": ["Residential and commercial projects", "Privacy, boundary, and access needs", "Gate placement and everyday usability", "Careful layout and clean finishing"]
+  },
+  {
+    "title": "Fence replacement",
+    "slug": "fence-replacement",
+    "eyebrow": "A fresh start for your property",
+    "summary": "When a fence has reached the end of its useful life, a thoughtful replacement can restore the appearance, function, and confidence you expect from your property.",
+    "detail": "Replacing a fence is an opportunity to reassess what works and what does not. We can discuss the existing layout, whether the same style still suits your needs, and how removal and installation can be coordinated with minimal disruption.",
+    "icon": "refresh",
+    "features": ["Full or partial replacement planning", "Options for updating style and materials", "Coordination with existing gates and access", "Removal planning for old fencing"]
+  },
+  {
+    "title": "Fence repair",
+    "slug": "fence-repair",
+    "eyebrow": "Fix what needs fixing",
+    "summary": "Not every damaged fence needs to be replaced. Targeted repairs may restore stability and appearance while keeping more of the existing fence in service.",
+    "detail": "Leaning sections, loose boards, damaged rails, worn hardware, and gate issues can affect the way a fence looks and works. The sensible repair depends on the condition of the surrounding structure and the cause of the damage.",
+    "icon": "wrench",
+    "features": ["Assessment of damaged sections", "Post, rail, picket, and hardware repairs", "Gate alignment and function", "Practical repair-versus-replace guidance"]
+  },
+  {
+    "title": "Fence removal",
+    "slug": "fence-removal",
+    "eyebrow": "Clear the way for what’s next",
+    "summary": "Old, damaged, or unwanted fencing can get in the way of a new plan. Removal helps prepare your property for a replacement or a more open layout.",
+    "detail": "A clean project often starts with clearing away what is no longer needed. Removal planning considers access, disposal, adjacent landscaping, and what should remain in place.",
+    "icon": "layers",
+    "features": ["Removal of existing fence sections", "Preparation for a new installation", "Attention to nearby landscaping and access", "Standalone removal or part of a larger project"]
+  }
+]

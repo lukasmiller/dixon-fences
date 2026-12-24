@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: Project concepts
+description: Explore sample residential and commercial fencing project concepts and ideas.
+permalink: /projects/
+---
+{% set eyebrow = "The possibilities" %}
+{% set heading = "Project ideas, built around real life." %}
+{% set intro = "A fence can create privacy, define a boundary, improve access, or bring a property together. Explore these sample directions and imagine what could work for your space." %}
+{% set breadcrumb = true %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container">
+    <div class="portfolio-disclaimer"><span>Portfolio preview</span><p>These are illustrative concept examples created for the website draft. They are not representations of completed Dixon’s Quality Fences jobs. Replace them with verified project photos and details before launch.</p></div>
+    <div class="project-grid project-grid-large">
+      {% for project in projects %}
+      <a class="project-card" href="/projects/{{ project.slug }}/">
+        <div class="project-image"><img src="{{ project.image }}" alt="{{ project.imageAlt }}" loading="lazy"><span class="project-open" aria-hidden="true">↗</span><span class="concept-tag">Concept example</span></div>
+        <div class="project-meta"><span>{{ project.type }}</span><span>0{{ loop.index }}</span></div>
+        <h2>{{ project.title }}</h2><p>{{ project.intro }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

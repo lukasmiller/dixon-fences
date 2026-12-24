@@ -1,0 +1,10 @@
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">{{ eyebrow or "Dixon’s Quality Fences" }}</p>
+    <h1>{{ heading or title }}</h1>
+    {% if intro %}<p class="page-intro">{{ intro }}</p>{% endif %}
+    {% if breadcrumb %}
+      <div class="breadcrumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span>{{ title }}</span></div>
+    {% endif %}
+  </div>
+</section>

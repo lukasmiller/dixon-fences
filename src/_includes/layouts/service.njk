@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+---
+{% set eyebrow = service.eyebrow %}
+{% set heading = service.title %}
+{% set intro = service.summary %}
+{% set breadcrumb = true %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container detail-layout">
+    <article class="detail-main">
+      <p class="eyebrow">A thoughtful approach</p>
+      <h2>{{ service.title }}<br><em>done with care.</em></h2>
+      <p class="lead">{{ service.detail }}</p>
+      <h3>What to think through</h3>
+      <ul class="check-list">{% for feature in service.features %}<li><span>✓</span>{{ feature }}</li>{% endfor %}</ul>
+      <div class="detail-callout"><strong>Every property is different.</strong><p>Share a little about the site, the outcome you want, and any questions you have. We can use that as a starting point for a more useful conversation.</p><a class="underlined-link" href="/contact/">Discuss your project <span>→</span></a></div>
+    </article>
+    <aside class="detail-aside">
+      <p class="eyebrow">More ways we can help</p>
+      {% for other in services %}
+        {% if other.slug != service.slug %}<a href="/services/{{ other.slug }}/">{{ other.title }} <span>↗</span></a>{% endif %}
+      {% endfor %}
+      <div class="aside-note"><p class="eyebrow">The details matter</p><p>Quality is reflected in the planning, the fit, the finish, and how well the fence serves the property.</p></div>
+    </aside>
+  </div>
+</section>

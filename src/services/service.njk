@@ -1,0 +1,11 @@
+---
+layout: layouts/service.njk
+pagination:
+  data: services
+  size: 1
+  alias: service
+permalink: /services/{{ service.slug }}/index.html
+eleventyComputed:
+  title: "{{ service.title }}"
+  description: "{{ service.summary }}"
+---

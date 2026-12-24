@@ -1,0 +1,48 @@
+<section class="closing-cta">
+  <div class="container closing-inner">
+    <div>
+      <p class="eyebrow eyebrow-light">Your property. Your priorities. A better fence.</p>
+      <h2>Let’s talk about what you have in mind.</h2>
+      <p>Tell us what you’re looking to build, repair, replace, or remove. We’ll help you figure out a sensible next step.</p>
+    </div>
+    <a class="button button-light" href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/"><img src="/assets/img/dixon-full-logo.webp" alt="{{ site.name }} — installs, repairs, demolition" width="1170" height="1170"></a>
+      <p>Thoughtful fencing for homes and businesses around Pensacola.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/services/">Our services</a></li>
+        <li><a href="/projects/">Project examples</a></li>
+        <li><a href="/about/">About the company</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul>
+        {% for service in services %}
+          <li><a href="/services/{{ service.slug }}/">{{ service.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <ul class="footer-contact">
+        <li>{{ site.location }}</li>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li>{{ site.serviceRadius }}</li>
+      </ul>
+      <a class="footer-link" href="/contact/">Tell us about your project →</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {{ "" | year }} {{ site.name }}. All rights reserved.</span>
+    <span class="concept-note">Website concept — sample content requires owner review.</span>
+  </div>
+</footer>
