@@ -2,16 +2,18 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="{{ site.name }} home">
-      <img src="/assets/img/WHITE_LOGO_LONG.png" alt="{{ site.name }}" width="2172" height="724">
+      <img src="/assets/img/header-logo.webp" alt="{{ site.name }}" width="720" height="240">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       {% for item in navigation %}
-        <a href="{{ item.url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% if item.url != "/contact/" %}
+          <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif item.url != "/" and page.url.indexOf(item.url) == 0 %} class="section-active" aria-current="location"{% endif %}>{{ item.label }}</a>
+        {% endif %}
       {% endfor %}
-      <a class="nav-cta" href="/contact/">Request an estimate <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Request an estimate <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>

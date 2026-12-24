@@ -4,8 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="{{ site.primaryColor }}">
-  <title>{% if title == "Home" %}{{ site.name }} | {{ site.tagline }}{% else %}{{ title }} | {{ site.shortName }}{% endif %}</title>
+  {% set pageTitle = site.homeTitle if title == "Home" else title + " | " + site.shortName %}
+  <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ description or site.description }}">
+  {% if title == "Page not found" %}<meta name="robots" content="noindex">{% endif %}
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.shortName }}">
+  <meta property="og:locale" content="en_US">
+  {% if site.url and page.url != "/404.html" %}
+  {% set socialPhoto = project.photos[0] if project else (projects | projectBySlug(site.homepage.heroProject) | projectPhoto(site.homepage.heroPhoto)) %}
+  <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:image" content="{{ socialPhoto.src | absoluteUrl(site.url) }}">
+  <meta property="og:image:alt" content="{{ socialPhoto.alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  {% if page.url == "/" %}
+  <script type="application/ld+json">{{ site | businessJsonLd | safe }}</script>
+  {% endif %}
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,10 +31,11 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
+<body{% if page.url == "/404.html" %} class="error-page"{% endif %}>
   {% include "partials/header.njk" %}
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     {{ content | safe }}
+    {% include "partials/closing-cta.njk" %}
   </main>
   {% include "partials/footer.njk" %}
   <script src="/assets/js/site.js" defer></script>

@@ -1,33 +1,36 @@
 ---
 layout: layouts/base.njk
 title: Contact
-description: Get in touch with Dixon’s Quality Fences about a fence installation, replacement, repair, or removal project in the Pensacola area.
+description: Request a fencing estimate from Dixon’s Quality Fences, serving Northwest Florida and southern Alabama.
 permalink: /contact/
 ---
-{% set eyebrow = "Let’s get started" %}
-{% set heading = "Tell us a little about your project." %}
-{% set intro = "A few details will help us understand what you’re looking for. This sample form is a front-end placeholder and does not send or store submissions yet." %}
+{% set heading = "Request a fencing estimate" %}
+{% set intro = "Contact us about your fence installation, replacement, repair or removal." %}
 {% set breadcrumb = true %}
 {% include "partials/page-hero.njk" %}
 <section class="section">
   <div class="container contact-layout">
-    <div class="contact-copy"><p class="eyebrow">Get in touch</p><h2>What are you<br><em>looking to build?</em></h2><p class="lead">Whether you have a clear plan or are just starting to explore options, we’d be glad to hear what you have in mind.</p>
-      <div class="contact-method"><span>✉</span><div><small>Email</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
-      <div class="contact-method"><span>⌖</span><div><small>Based in</small><strong>{{ site.location }}</strong><p>{{ site.serviceArea }}</p></div></div>
-      <div class="contact-note"><strong>A helpful first message includes:</strong><ul><li>Your project location</li><li>New installation, repair, replacement, or removal</li><li>Any photos or rough measurements you have</li></ul></div>
+    <div class="contact-copy">
+      <h2>Contact information</h2>
+      <p>Email us a brief description of the work you need and your project location.</p>
+      <div class="contact-method"><div><small>Email us</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
+      {% if site.phone %}<div class="contact-method"><div><small>Call us</small><a href="tel:{{ site.phone }}">{{ site.phoneDisplay or site.phone }}</a></div></div>{% endif %}
+      <div class="contact-method"><div><small>Based in</small><strong>{{ site.location }}</strong><p>{{ site.serviceAreaDetail }}</p></div></div>
+      <div class="contact-note"><h3>What to include in your inquiry</h3><ul><li>City or ZIP code</li><li>Type of fence or repair</li><li>Approximate measurements or photos, if available</li><li>Your preferred timeline</li></ul></div>
+      <a class="button button-primary" href="mailto:{{ site.email }}?subject=Fence%20estimate%20request">Email for an estimate <span aria-hidden="true">→</span></a>
     </div>
-    <form class="contact-form" id="project-form">
-      <div class="form-heading"><span>PROJECT INQUIRY</span><p>Share the basics. We can refine the details later.</p></div>
-      <div class="form-grid">
-        <label>Your name<input type="text" name="name" placeholder="Name" autocomplete="name"></label>
-        <label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
-        <label>Phone (optional)<input type="tel" name="phone" placeholder="(555) 555-5555" autocomplete="tel"></label>
-        <label>Project type<select name="project"><option value="">Choose a project type</option><option>New fence installation</option><option>Fence replacement</option><option>Fence repair</option><option>Fence removal</option><option>Not sure yet</option></select></label>
-        <label class="full-field">Project location<input type="text" name="location" placeholder="City or ZIP code" autocomplete="address-level2"></label>
-        <label class="full-field">Tell us about the project<textarea name="message" rows="5" placeholder="What are you hoping to accomplish?"></textarea></label>
-      </div>
-      <button class="button button-primary" type="submit">Preview inquiry <span>→</span></button>
-      <p class="form-disclaimer" id="form-status" role="status">Demo only: this form is not connected to an email service and will not submit your information.</p>
+    <form class="contact-form" id="project-form" aria-describedby="form-status" method="post">
+      <div class="form-heading"><h2>Project inquiry</h2><p id="form-status">Online inquiries are not available at this time. <a href="mailto:{{ site.email }}?subject=Fence%20estimate%20request">Email us for an estimate</a> instead.</p></div>
+      <fieldset class="form-grid" disabled>
+        <legend class="visually-hidden">Project details</legend>
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Project type<select name="project" required><option value="">Choose a project type</option>{% for service in services %}<option>{{ service.title }}</option>{% endfor %}<option>Not sure yet</option></select></label>
+        <label class="full-field">Project location<input type="text" name="location" placeholder="City or ZIP code" autocomplete="address-level2" required></label>
+        <label class="full-field">Tell us about the project<textarea name="message" rows="5" required></textarea></label>
+        <button class="button button-primary full-field" type="submit" disabled>Send inquiry</button>
+      </fieldset>
     </form>
   </div>
 </section>

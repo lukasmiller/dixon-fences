@@ -1,0 +1,12 @@
+{% if testimonials and testimonials.length %}
+<section class="section testimonial-section">
+  <div class="container">
+    <div class="section-heading"><div><h2>Customer reviews</h2></div></div>
+    <div class="testimonial-grid">
+      {% for review in testimonials %}
+      <figure class="testimonial-card"><blockquote>“{{ review.quote }}”</blockquote><figcaption>{{ review.name }}{% if review.project %}<span>{{ review.project }}</span>{% endif %}</figcaption></figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

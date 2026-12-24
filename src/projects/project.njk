@@ -6,6 +6,6 @@ pagination:
   alias: project
 permalink: /projects/{{ project.slug }}/index.html
 eleventyComputed:
-  title: "{{ project.title }}"
-  description: "{{ project.intro }}"
+  title: "{{ project.title | safe }}"
+  description: "{{ project.intro | safe }}"
 ---

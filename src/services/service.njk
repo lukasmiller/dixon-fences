@@ -6,6 +6,6 @@ pagination:
   alias: service
 permalink: /services/{{ service.slug }}/index.html
 eleventyComputed:
-  title: "{{ service.title }}"
-  description: "{{ service.summary }}"
+  title: "{{ service.title | safe }}"
+  description: "{{ service.summary | safe }}"
 ---

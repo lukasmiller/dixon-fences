@@ -1,22 +1,48 @@
 ---
 layout: layouts/base.njk
 ---
-{% set eyebrow = project.type %}
+{% set cover = project.photos[0] %}
+{% set eyebrow = project.type + " · " + project.location %}
 {% set heading = project.title %}
 {% set intro = project.intro %}
 {% set breadcrumb = true %}
+{% set parentTitle = "Projects" %}
+{% set parentUrl = "/projects/" %}
 {% include "partials/page-hero.njk" %}
-<section class="section">
+<section class="section project-section">
   <div class="container project-detail">
-    <div class="project-detail-image"><img src="{{ project.image }}" alt="{{ project.imageAlt }}"></div>
-    <div class="project-detail-copy">
-      <div class="portfolio-disclaimer compact"><span>Concept example</span><p>{{ project.note }}</p></div>
-      <p class="eyebrow">The project brief</p><h2>The idea behind<br><em>the design.</em></h2>
-      <h3>The challenge</h3><p>{{ project.challenge }}</p>
-      <h3>The approach</h3><p>{{ project.approach }}</p>
-      <div class="project-spec"><span>Concept direction</span><strong>{{ project.materials }}</strong></div>
-      <a class="button button-primary" href="/contact/">Discuss a project like this <span>→</span></a>
-    </div>
+    <figure class="project-detail-image">
+      <a class="gallery-link" href="{{ cover.src }}" data-gallery="project" data-caption="{{ cover.caption }}" aria-label="Enlarge photo: {{ cover.alt }}">
+        <img src="{{ cover.thumb }}" srcset="{{ cover.thumb }} {{ cover.thumbWidth }}w, {{ cover.src }} {{ cover.width }}w" sizes="(max-width: 800px) 96vw, 600px" alt="{{ cover.alt }}" width="{{ cover.width }}" height="{{ cover.height }}" decoding="async">
+        <span class="gallery-enlarge" aria-hidden="true">↗</span>
+      </a>
+      <figcaption>{{ cover.caption }}</figcaption>
+    </figure>
+    <article class="project-detail-copy">
+      <h2>Project overview</h2>
+      <p>{{ project.body }}</p>
+      <h3>Project highlights</h3>
+      <ul class="check-list project-highlights">{% for item in project.highlights %}<li><span aria-hidden="true">✓</span>{{ item }}</li>{% endfor %}</ul>
+      <dl class="project-specs">{% for spec in project.specs %}<div><dt>{{ spec.label }}</dt><dd>{{ spec.value }}</dd></div>{% endfor %}</dl>
+      <a class="button button-primary" href="/contact/">Request an estimate <span aria-hidden="true">→</span></a>
+    </article>
   </div>
-  <div class="container project-back"><a class="underlined-link" href="/projects/">← Back to project concepts</a></div>
 </section>
+{% if project.photos.length > 1 %}
+<section class="section gallery-section">
+  <div class="container">
+    <div class="section-heading"><div><h2>Project photos</h2></div><p>Select any photo to view it larger.</p></div>
+    <div class="gallery-grid" data-count="{{ project.photos.length - 1 }}">
+      {% for photo in project.photos %}{% if not loop.first %}
+      <figure><a class="gallery-link" data-gallery="project" data-caption="{{ photo.caption }}" href="{{ photo.src }}" aria-label="Enlarge photo: {{ photo.alt }}"><img src="{{ photo.thumb }}" srcset="{{ photo.thumb }} {{ photo.thumbWidth }}w, {{ photo.src }} {{ photo.width }}w" sizes="(max-width: 540px) 90vw, {% if project.photos.length == 2 %}(max-width: 800px) 90vw, 650px{% else %}(max-width: 800px) 44vw, {% if project.photos.length == 5 %}(max-width: 1230px) 23vw, 280px{% elif project.photos.length == 4 %}(max-width: 1230px) 31vw, 380px{% else %}(max-width: 1230px) 44vw, 570px{% endif %}{% endif %}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async"><span class="gallery-enlarge" aria-hidden="true">↗</span></a><figcaption>{{ photo.caption }}</figcaption></figure>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="section-end-link"><a class="underlined-link" href="/projects/"><span aria-hidden="true">←</span> All projects</a></div>
+  </div>
+</section>
+{% endif %}
+<dialog class="photo-dialog" aria-label="Project photo viewer">
+  <div class="photo-dialog-top"><p class="photo-count" aria-live="polite"></p><button class="photo-close" type="button" aria-label="Close photo viewer">×</button></div>
+  <div class="photo-stage"><button class="photo-prev" type="button" aria-label="Previous photo">‹</button><img alt=""><button class="photo-next" type="button" aria-label="Next photo">›</button></div>
+  <p class="photo-caption"></p>
+</dialog>

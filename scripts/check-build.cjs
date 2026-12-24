@@ -1,0 +1,68 @@
+/* Verify static build outputs without any additional dependencies. */
+const fs = require("node:fs");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const root = path.resolve(process.argv[2] || "_site");
+const site = require("../src/_data/site.json");
+const projects = require("../src/_data/projects.json");
+const services = require("../src/_data/services.json");
+const navigation = require("../src/_data/navigation.json");
+const paths = [
+  ...navigation.map(item => item.url),
+  ...projects.map(item => "/projects/" + item.slug + "/"),
+  ...services.map(item => "/services/" + item.slug + "/"),
+  "/404.html"
+];
+const failures = [];
+const check = (condition, msg) => { if (!condition) failures.push(msg); };
+function localFile(url) {
+  const pathname = decodeURI(url.split(/[?#]/)[0]);
+  const requested = path.join(root, pathname);
+  return pathname.endsWith("/") ? path.join(requested, "index.html") : requested;
+}
+function verifyLocal(url, context) {
+  if (url.startsWith("/") && !url.startsWith("//")) {
+    check(fs.existsSync(localFile(url)), context + ": missing target " + url);
+  }
+}
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+    entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]);
+}
+check(fs.existsSync(root), "Build directory not found. Run npm run build first.");
+if (!fs.existsSync(root)) { console.error(failures.join("\n")); process.exit(1); }
+const htmlFiles = walk(root).filter(file => file.endsWith(".html"));
+check(htmlFiles.length === paths.length, "Unexpected HTML page count; clean and rebuild.");
+for (const url of paths) {
+  const file = localFile(url);
+  check(fs.existsSync(file), "Missing page " + url);
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, "utf8");
+  check((html.match(/<h1(?:\s|>)/g) || []).length === 1, url + ": expected one H1");
+  check(/<title>[^<]+<\/title>/.test(html), url + ": missing title");
+  check(/<meta name="description" content="[^"]+"/.test(html), url + ": missing description");
+  for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) verifyLocal(match[1], url);
+  for (const match of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+    for (const candidate of match[1].split(",")) verifyLocal(candidate.trim().split(/\s+/)[0], url);
+  }
+  check(!/\{\{|\{%/.test(html), url + ": unexpected unrendered template");
+  if (site.url && url !== "/404.html") check(html.includes('rel="canonical"'), url + ": missing canonical");
+}
+for (const project of projects) {
+  check(project.photos.length > 0, project.slug + ": missing gallery photos");
+  for (const photo of project.photos) {
+    check(Boolean(photo.alt && photo.caption && photo.width && photo.height && photo.thumbWidth && photo.thumbHeight), project.slug + ": incomplete photo data");
+    verifyLocal(photo.src, project.slug);
+    verifyLocal(photo.thumb, project.slug);
+  }
+}
+for (const file of ["robots.txt", "_redirects", "_headers"]) check(fs.existsSync(path.join(root,file)), "Missing " + file);
+const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+if (site.url) {
+  check(fs.existsSync(path.join(root, "sitemap.xml")), "Missing sitemap");
+  check(robots.includes(new URL("/sitemap.xml", site.url).href), "Sitemap missing from robots.txt");
+} else {
+  check(!fs.existsSync(path.join(root, "sitemap.xml")), "Unexpected sitemap without canonical URL; clean and rebuild.");
+}
+if (failures.length) { failures.forEach(item => console.error(item)); process.exitCode = 1; }
+else console.log(`Verified ${paths.length} HTML pages, internal asset/link paths, project photo data, and crawler/deployment files.`);

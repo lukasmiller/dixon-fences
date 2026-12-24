@@ -1,23 +1,27 @@
 ---
 layout: layouts/base.njk
 title: Services
-description: Explore fence installation, replacement, repair, and removal services from Dixon’s Quality Fences in the Pensacola area.
+description: Wood and aluminum fence installation, replacement, repair and removal in Northwest Florida and southern Alabama.
 permalink: /services/
 ---
-{% set eyebrow = "How we can help" %}
-{% set heading = "The right fence for the way you live and work." %}
-{% set intro = "From a brand-new installation to a repair that gives an existing fence more life, the goal is always the same: a solution that makes sense for your property." %}
+{% set heading = "Fencing services" %}
+{% set intro = "We install wood and aluminum fences, build custom wood gates, and repair, replace or remove existing fencing." %}
 {% set breadcrumb = true %}
 {% include "partials/page-hero.njk" %}
 <section class="section">
-  <div class="container narrow-intro"><p class="eyebrow">Our services</p><h2>Start with what your property needs.</h2><p class="lead">Every project is different. Explore the service areas below, then get in touch to talk through your situation.</p></div>
   <div class="container service-list">
     {% for service in services %}
     <article class="service-row">
-      <span class="service-row-number">0{{ loop.index }}</span>
-      <div><p class="eyebrow">{{ service.eyebrow }}</p><h2>{{ service.title }}</h2><p>{{ service.summary }}</p><a class="underlined-link" href="/services/{{ service.slug }}/">Explore {{ service.title | lower }} <span>→</span></a></div>
-      <div class="service-row-art" aria-hidden="true"><span>{% if loop.index == 1 %}▥{% elif loop.index == 2 %}↻{% elif loop.index == 3 %}⌁{% else %}▤{% endif %}</span></div>
+      <div class="service-row-art" aria-hidden="true">{% include "partials/service-icon.njk" %}</div>
+      <div><h2>{{ service.title }}</h2><p>{{ service.summary }}</p><a class="underlined-link" href="/services/{{ service.slug }}/">Learn about {{ service.title | lower }} <span aria-hidden="true">→</span></a></div>
     </article>
     {% endfor %}
   </div>
 </section>
+<section class="section values-section"><div class="container">
+  <div class="section-heading"><div><h2>Fencing materials</h2></div><p>See examples of wood and aluminum fences from our completed projects.</p></div>
+  <div class="material-grid">
+    <article><img src="/assets/img/projects/dual-height-cedar-fence/02-thumb.webp" width="740" height="555" alt="Stained cedar fence surrounding a residential backyard" loading="lazy"><div><h3>Wood fencing</h3><p>Available in different heights and styles for privacy and property boundaries, with matching wood gates.</p><a class="underlined-link" href="/projects/dual-height-cedar-fence/">View a wood fence project <span aria-hidden="true">→</span></a></div></article>
+    <article><img src="/assets/img/projects/four-foot-aluminum-fence/02-thumb.webp" width="740" height="555" alt="Black ornamental aluminum fence enclosing a front lawn" loading="lazy"><div><h3>Aluminum fencing</h3><p>An open, ornamental fence that defines your property without blocking views of the yard.</p><a class="underlined-link" href="/projects/four-foot-aluminum-fence/">View an aluminum fence project <span aria-hidden="true">→</span></a></div></article>
+  </div>
+</div></section>

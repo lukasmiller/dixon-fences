@@ -1,0 +1,11 @@
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+{% if service.icon == "fence" %}
+<path d="M6 39V13l5-5 5 5v26M19 39V13l5-5 5 5v26M32 39V13l5-5 5 5v26M6 20h36M6 32h36"/>
+{% elif service.icon == "refresh" %}
+<path d="M39 18A16 16 0 0 0 10 15l-3 6M7 12v9h9M9 30a16 16 0 0 0 29 3l3-6M41 36v-9h-9"/>
+{% elif service.icon == "wrench" %}
+<path d="M31 7a11 11 0 0 0-13 14L7 32a5 5 0 0 0 7 7l11-11A11 11 0 0 0 39 15l-7 7-6-6 7-9z"/>
+{% else %}
+<path d="M8 38h32M12 33V14l5-5 5 5v19M26 33V14l5-5 5 5v19M12 20h24M12 29h24M38 8l5 5m0-5-5 5"/>
+{% endif %}
+</svg>

@@ -1,77 +1,55 @@
-# Dixon’s Quality Fences — website rebuild
+# Dixon’s Quality Fences
 
-A responsive, static website concept rebuilt from the supplied site archive. The original logo and available image assets are retained; the visual system, content structure, page layouts, and navigation have been redesigned.
+A static, responsive website for a family-owned fence business serving Northwest Florida and nearby southern Alabama communities. Built with Eleventy 3, shared Nunjucks layouts, JSON content, CSS and lightweight JavaScript.
 
-## Stack
+## Local development
 
-- [Eleventy 3](https://www.11ty.dev/) for build-time templates and data-driven pages
-- Nunjucks layouts and partials for shared header, footer, page hero, service detail, and project detail templates
-- Plain CSS and a small amount of vanilla JavaScript
-- Static output in `_site/`, suitable for Cloudflare Pages
-
-No server-side runtime is required in production.
-
-## Run locally
-
-Requires Node.js 20 or newer.
+Node.js 20 or newer is required.
 
 ```bash
-npm install
+npm ci
+npm run build
+npm run check
 npm run start
 ```
 
-Eleventy serves the site locally and rebuilds when files change.
+Open http://localhost:8080. Stop the development server with Ctrl+C.
 
-Create a production build:
+For a production build use `npm run clean && npm run build && npm run check`. The check script verifies internal URLs, local images, page output and deployment files without any extra dependencies. Eleventy generates `_site/` (16 HTML pages at release, plus images and assets). Project and service pages are generated from centralized data; only add entries to the JSON files rather than duplicating pages.
 
-```bash
-npm run build
-```
+## Deployment (existing Cloudflare Pages project)
 
-The finished static site is written to `_site/`.
-
-## Deploy to Cloudflare Pages
-
-For a Git-connected Cloudflare Pages project:
-
+Keep your existing GitHub repository and Cloudflare Pages project:
+- Production branch: `main`
 - Build command: `npm run build`
 - Build output directory: `_site`
-- Node version: 20 or newer
+- Root directory: repository root
+- Node.js: 20 or newer
 
-For a manual upload, run `npm run build` and upload the contents of `_site/`.
+Commit the source files (including `src/_headers` and `src/_redirects`), `scripts/`, `package.json`, `package-lock.json`, `.eleventy.js` and documentation. Do not commit `node_modules/` or `_site/`. A push to the connected branch triggers a new Cloudflare Pages build.
 
-## Where to edit content
+## Maintain the site
 
-- `src/_data/site.json` — business name, email, location, service area, and global description
-- `src/_data/services.json` — service summaries, details, and feature lists
-- `src/_data/projects.json` — project concepts and project-page content
-- `src/_data/navigation.json` — primary navigation
+Start with **OWNER-HANDOFF.md** for the verification checklist and where to edit content.
 
-## Shared templates
+- `src/_data/site.json`: business details, canonical URL, homepage hero photo and featured project slugs.
+- `src/_data/projects.json`: project portfolio and specifications. Each entry gets a detail page with a photo gallery. Its first photo is automatically the card and detail-page cover. The homepage project selection is controlled by `site.homepage.featuredProjects` in `site.json`, independently of the portfolio order.
+- `src/_data/services.json`: fencing services and generated service detail pages.
+- `src/_data/testimonials.json`: approved real customer reviews, displayed when populated; no fictional testimonials are published.
+- `src/_includes/`: shared HTML layouts and components.
+- `src/assets/css/site.css`: responsive design and brand colors.
+- `src/assets/js/site.js`: mobile navigation, project photo viewer, and contact form protection.
+- `src/_redirects`: Cloudflare redirects for retired portfolio URLs.
+- `src/robots.11ty.js` and `src/sitemap.11ty.js`: generated crawler files.
+- `src/_headers`: basic static-site response headers.
+- `scripts/check-build.cjs`: production output checks.
 
-- `src/_includes/layouts/base.njk` — document shell and shared assets
-- `src/_includes/partials/header.njk` — shared navigation/header
-- `src/_includes/partials/footer.njk` — shared call-to-action and footer
-- `src/_includes/partials/page-hero.njk` — shared interior-page hero
-- `src/_includes/layouts/service.njk` — one shared template for all service detail pages
-- `src/_includes/layouts/project.njk` — one shared template for all project detail pages
+The online inquiry form is intentionally disabled until a backend is connected. The email links remain available. The owner should verify all public business details before launching.
 
-The service and project detail pages are generated from the JSON data collections. Add another item to the relevant JSON file to generate another page from the same template.
+## Final public domain
 
-## Contact form
+Once the final public domain is connected, set `url` in `src/_data/site.json` to the complete HTTPS origin, such as `https://example.com` (replace with your actual domain). That enables canonical links, social preview image URLs, a generated sitemap and the sitemap reference in robots.txt. Leave it blank until the domain has been confirmed. After changing the domain, run a clean build so no stale sitemap is left behind. The site already has unique page titles and descriptions and basic business structured data, without any invented review ratings.
 
-The contact form is intentionally a non-submitting front-end stub. It does not send, store, or transmit form data. The submit action only displays a clear demo message. Connect a form provider or backend before launch.
+## Photos
 
-## Important content review before publishing
-
-All copy is illustrative and must be reviewed by the business owner. The project portfolio entries are explicitly marked as concepts, not completed jobs. The testimonial section is a prompt for a real customer quote, not a fabricated review. Confirm:
-- Exact service offerings and material types
-- Service area and travel radius
-- Business phone number and preferred contact method
-- Business history, licensing/insurance claims, warranties, and any guarantees
-- Real project photos, details, and customer testimonials
-- Any applicable local permitting or property-line guidance
-
-## Original assets
-
-The supplied horizontal logo and fencing photographs are preserved under `src/assets/img/`. The supplied square logo is used in the footer, and a matching fence-emblem crop is used for the favicon and app icon. Portfolio photos are not represented as verified completed jobs; replace the concept entries with approved, project-specific photos and details before launch.
+The homepage hero uses the close-up of the finished picket face from the 8-foot backyard privacy fence project. The homepage features the cedar privacy fence and gate, black aluminum fence, and dual-height stained cedar fence; all project entries are available in the portfolio. All portfolio photos came from the supplied project archive and are exported as optimized WebP images. Full-size web files fit within 1800 pixels; thumbnails fit within 740 pixels. Embedded metadata was removed. Keep the original high-resolution photos separately. New gallery photos should follow the same organization and include descriptive captions.
