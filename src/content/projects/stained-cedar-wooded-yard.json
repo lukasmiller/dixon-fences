@@ -1,0 +1,59 @@
+{
+  "title": "6-foot stained cedar privacy fence",
+  "type": "Wood privacy fencing",
+  "location": "Pensacola, FL",
+  "summary": "Stained cedar privacy fencing around garden beds and mature trees.",
+  "intro": "A stained cedar fence provides privacy along the boundary of a wooded backyard.",
+  "body": "This 6-foot cedar privacy fence follows the existing garden beds and mature trees. The stained pickets enclose the lawn and potting area, with three-rail framing along the perimeter.",
+  "highlights": [
+    "Fence layout follows the existing garden and tree line.",
+    "Three-rail framing along the perimeter.",
+    "Warm amber stain on cedar pickets."
+  ],
+  "specs": [
+    {
+      "label": "Fence height",
+      "value": "6 ft"
+    },
+    {
+      "label": "Material",
+      "value": "Stained cedar"
+    },
+    {
+      "label": "Style",
+      "value": "Dog-ear privacy"
+    },
+    {
+      "label": "Finish",
+      "value": "Warm amber stain"
+    },
+    {
+      "label": "Setting",
+      "value": "Mature wooded yard"
+    }
+  ],
+  "photos": [
+    {
+      "image": "/assets/img/projects/stained-cedar-wooded-yard/01.webp",
+      "alt": "Stained cedar fence with three-rail framing beside a garden bed",
+      "caption": "Stained cedar fence with three-rail framing beside a garden bed"
+    },
+    {
+      "image": "/assets/img/projects/stained-cedar-wooded-yard/02.webp",
+      "alt": "Fence line through the shaded backyard and landscaped borders",
+      "caption": "Fence line through the shaded backyard and landscaped borders"
+    },
+    {
+      "image": "/assets/img/projects/stained-cedar-wooded-yard/04.webp",
+      "alt": "Wooded yard with fence visible between mature tree trunks",
+      "caption": "Wooded yard with fence visible between mature tree trunks"
+    },
+    {
+      "image": "/assets/img/projects/stained-cedar-wooded-yard/03.webp",
+      "alt": "Garden path and potting area beside the stained cedar fence",
+      "caption": "Garden path and potting area beside the stained cedar fence"
+    }
+  ],
+  "published": true,
+  "order": 60
+}

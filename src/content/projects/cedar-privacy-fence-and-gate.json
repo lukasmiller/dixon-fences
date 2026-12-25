@@ -1,0 +1,63 @@
+{
+  "title": "6-foot cedar privacy fence & gate",
+  "type": "Wood privacy fencing",
+  "location": "Pensacola, FL",
+  "summary": "A cedar privacy fence with three-rail framing and a matching wood gate.",
+  "intro": "Natural cedar pickets provide privacy along the backyard perimeter, with a custom gate for side-yard access.",
+  "body": "This 6-foot cedar privacy fence follows the backyard boundary. Three horizontal rails support the pickets, and a matching 4-foot gate provides access beside the house. Black hinges and a latch complement the natural cedar.",
+  "highlights": [
+    "Three-rail framing along the perimeter.",
+    "Matching walk-through gate with black hardware.",
+    "Fence return beside the house and downspout."
+  ],
+  "specs": [
+    {
+      "label": "Fence height",
+      "value": "6 ft"
+    },
+    {
+      "label": "Gate width",
+      "value": "4 ft"
+    },
+    {
+      "label": "Material",
+      "value": "Natural cedar"
+    },
+    {
+      "label": "Style",
+      "value": "Dog-ear privacy"
+    },
+    {
+      "label": "Framing",
+      "value": "Pressure-treated pine"
+    },
+    {
+      "label": "Gate hardware",
+      "value": "Black hinges and latch"
+    }
+  ],
+  "photos": [
+    {
+      "image": "/assets/img/projects/cedar-privacy-fence-and-gate/04.webp",
+      "alt": "Long cedar privacy fence with three-rail framing along the backyard",
+      "caption": "Long cedar privacy fence with three-rail framing along the backyard"
+    },
+    {
+      "image": "/assets/img/projects/cedar-privacy-fence-and-gate/01.webp",
+      "alt": "Matching cedar gate with black hardware beside the house",
+      "caption": "Matching cedar gate with black hardware beside the house"
+    },
+    {
+      "image": "/assets/img/projects/cedar-privacy-fence-and-gate/03.webp",
+      "alt": "Inside view of the gate’s diagonal bracing",
+      "caption": "Inside view of the gate’s diagonal bracing"
+    },
+    {
+      "image": "/assets/img/projects/cedar-privacy-fence-and-gate/02.webp",
+      "alt": "Exterior view of the walk-through gate",
+      "caption": "Exterior view of the walk-through gate"
+    }
+  ],
+  "published": true,
+  "order": 10
+}

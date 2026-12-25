@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: Projects
-description: Browse wood privacy fences, cedar gates, and aluminum fencing installed by Dixon’s Quality Fences.
+description: Browse completed fence installations by Dixon’s Quality Fences.
 permalink: /projects/
 ---
 {% set heading = "Completed fencing projects" %}
@@ -10,8 +10,8 @@ permalink: /projects/
 {% include "partials/page-hero.njk" %}
 <section class="section">
   <div class="container">
-    <div class="project-grid project-grid-large">
-      {% for project in projects %}{% include "partials/project-card.njk" %}{% endfor %}
-    </div>
+    {% if view.projects.length %}<div class="project-grid project-grid-large">
+      {% for project in view.projects %}{% include "partials/project-card.njk" %}{% endfor %}
+    </div>{% else %}<p>Contact us to discuss your fencing project.</p>{% endif %}
   </div>
 </section>

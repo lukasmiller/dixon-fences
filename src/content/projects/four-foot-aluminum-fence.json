@@ -1,0 +1,50 @@
+{
+  "title": "4-foot black aluminum fence",
+  "type": "Aluminum fencing",
+  "location": "Pensacola, FL",
+  "summary": "Black three-rail aluminum fencing along the front and side yard.",
+  "intro": "A 4-foot ornamental aluminum fence defines the yard without blocking views of the landscaping.",
+  "body": "The fence runs alongside the driveway and around the front lawn. Black flat-top aluminum panels follow the yard’s slope, with the layout accounting for the street-side utility equipment.",
+  "highlights": [
+    "Flat-top, three-rail aluminum panels.",
+    "Panels follow the sloped lawn.",
+    "Layout accommodates the driveway and utility area."
+  ],
+  "specs": [
+    {
+      "label": "Fence height",
+      "value": "4 ft"
+    },
+    {
+      "label": "Material",
+      "value": "Black aluminum"
+    },
+    {
+      "label": "Style",
+      "value": "Three-rail flat top"
+    },
+    {
+      "label": "Terrain",
+      "value": "Grade-following panels"
+    }
+  ],
+  "photos": [
+    {
+      "image": "/assets/img/projects/four-foot-aluminum-fence/02.webp",
+      "alt": "Corner view of the three-rail aluminum perimeter",
+      "caption": "Corner view of the three-rail aluminum perimeter"
+    },
+    {
+      "image": "/assets/img/projects/four-foot-aluminum-fence/01.webp",
+      "alt": "Black aluminum fence beside the driveway and front lawn",
+      "caption": "Black aluminum fence beside the driveway and front lawn"
+    },
+    {
+      "image": "/assets/img/projects/four-foot-aluminum-fence/03.webp",
+      "alt": "Fence line following the side-yard slope near utility boxes",
+      "caption": "Fence line following the side-yard slope near utility boxes"
+    }
+  ],
+  "published": true,
+  "order": 20
+}

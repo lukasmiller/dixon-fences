@@ -7,11 +7,11 @@ module.exports = class {
       }
     };
   }
-  render({ site, navigation, projects, services }) {
+  render({ site, navigation, view, services }) {
     if (!site.url) return "";
     const paths = new Set([
       ...navigation.map(item => item.url),
-      ...projects.map(item => "/projects/" + item.slug + "/"),
+      ...view.projects.map(item => "/projects/" + item.slug + "/"),
       ...services.map(item => "/services/" + item.slug + "/")
     ]);
     const escape = value => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

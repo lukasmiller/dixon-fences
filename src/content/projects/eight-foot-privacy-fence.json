@@ -1,0 +1,50 @@
+{
+  "title": "8-foot backyard privacy fence",
+  "type": "Wood privacy fencing",
+  "location": "Pensacola, FL",
+  "summary": "An 8-foot wood privacy fence beside an existing backyard patio.",
+  "intro": "A taller wood fence provides additional screening around the backyard seating area.",
+  "body": "The 8-foot pressure-treated pine fence runs parallel to the existing concrete patio, leaving room along the base for lawn maintenance. Dog-ear pickets provide privacy while the mature trees remain visible above the fence.",
+  "highlights": [
+    "Additional privacy beside the patio.",
+    "Dog-ear pickets with a consistent top edge.",
+    "Layout accommodates the existing patio and landscaping."
+  ],
+  "specs": [
+    {
+      "label": "Fence height",
+      "value": "8 ft"
+    },
+    {
+      "label": "Material",
+      "value": "Pressure-treated pine"
+    },
+    {
+      "label": "Style",
+      "value": "Dog-ear privacy"
+    },
+    {
+      "label": "Setting",
+      "value": "Backyard patio"
+    }
+  ],
+  "photos": [
+    {
+      "image": "/assets/img/projects/eight-foot-privacy-fence/02.webp",
+      "alt": "Close-up of the dog-ear pickets and alignment",
+      "caption": "Close-up of the dog-ear pickets and alignment"
+    },
+    {
+      "image": "/assets/img/projects/eight-foot-privacy-fence/01.webp",
+      "alt": "Wide view of the eight-foot wood privacy fence beside patio chairs",
+      "caption": "Wide view of the eight-foot wood privacy fence beside patio chairs"
+    },
+    {
+      "image": "/assets/img/projects/eight-foot-privacy-fence/03.webp",
+      "alt": "Patio and fence during the final stages of installation",
+      "caption": "Patio and fence during the final stages of installation"
+    }
+  ],
+  "published": true,
+  "order": 40
+}

@@ -1,0 +1,36 @@
+{
+  "heroImage": "/assets/img/projects/eight-foot-privacy-fence/02.webp",
+  "heroImageAlt": "Close-up of an eight-foot wood privacy fence",
+  "heroHeading": "Fence installation",
+  "heroAccent": "& repair.",
+  "heroCopy": "Dixon’s Quality Fences is an owner-operated company based in Pensacola, serving homes and businesses throughout Northwest Florida.",
+  "featuredProjects": [
+    "cedar-privacy-fence-and-gate",
+    "four-foot-aluminum-fence",
+    "dual-height-cedar-fence"
+  ],
+  "servicesIntro": "From installations and custom gates to damaged fence repairs and tear-outs, we’ll help you choose the right materials and layout.",
+  "projectsIntro": "Browse our completed installations to see the materials, styles and workmanship in our finished fences.",
+  "aboutImage": "/assets/img/projects/waterfront-privacy-fence/02.webp",
+  "aboutImageAlt": "Low-profile wood fence around the yard of a raised waterfront home",
+  "aboutHeading": "Local ownership. Hands-on work.",
+  "aboutParagraphs": [
+    "The owner works on every project, with additional crew members when the job calls for it.",
+    "We’ll explain your options, answer questions and agree on the details before getting started."
+  ],
+  "processIntro": "Here’s how we work with you from the initial conversation to the finished fence.",
+  "steps": [
+    {
+      "title": "Initial conversation",
+      "description": "Tell us where the property is, what you need, and whether there’s an existing fence."
+    },
+    {
+      "title": "Planning and estimate",
+      "description": "We’ll review the property, talk through materials and gate placement, and provide an estimate for the agreed work."
+    },
+    {
+      "title": "Installation or repair",
+      "description": "We’ll coordinate the work with you and check the alignment, gate operation and finished details."
+    }
+  ]
+}

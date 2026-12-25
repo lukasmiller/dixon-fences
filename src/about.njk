@@ -1,21 +1,22 @@
 ---
 layout: layouts/base.njk
 title: About
-description: Meet Dixon’s Quality Fences, a family-owned fencing business based in Pensacola and serving parts of Northwest Florida and southern Alabama.
+description: Meet Dixon’s Quality Fences, an owner-operated fencing company serving Northwest Florida.
 permalink: /about/
 ---
-{% set heading = "About Dixon’s Quality Fences" %}
-{% set intro = "We’re a family-owned fencing business based in Pensacola, serving homeowners in Northwest Florida and nearby communities in southern Alabama." %}
+{% set heading = about.title %}
+{% set intro = about.intro %}
 {% set breadcrumb = true %}
 {% include "partials/page-hero.njk" %}
 <section class="section">
   <div class="container split-layout">
-    <div class="about-visual"><img class="about-main-image" src="/assets/img/projects/stained-cedar-wooded-yard/01-thumb.webp" srcset="/assets/img/projects/stained-cedar-wooded-yard/01-thumb.webp 555w, /assets/img/projects/stained-cedar-wooded-yard/01.webp 1350w" sizes="(max-width: 800px) 96vw, 550px" alt="Stained wood fence following the edge of a mature garden" width="1350" height="1800" loading="lazy"></div>
+    {% set photo = view.aboutPhoto %}
+    <div class="about-visual"><img class="about-main-image" src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 800px) 96vw, 550px" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"></div>
     <div class="section-copy">
-      <h2>Our approach</h2>
-      <p>We install wood and aluminum fencing, build custom wood gates, and repair, replace or remove existing fences.</p>
-      <p>As a family-owned business, we value direct communication with our customers. We take the time to understand your property, explain the options and discuss the work before getting started.</p>
-      <p>From the posts and framing to the gate hardware and finished alignment, we pay attention to the details that affect how your fence looks and functions.</p>
+      <h2>{{ about.heading }}</h2>
+      {% if site.founded %}<p>Dixon’s Quality Fences was established in {{ site.founded }}.{% if site.experience %} The owner brings {{ site.experience }} to the business.{% endif %}</p>{% endif %}
+      {% for paragraph in about.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      {% if site.licensedInsured %}<p>Licensed and insured.</p>{% endif %}
       <a class="underlined-link" href="/projects/">View our work <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -23,8 +24,6 @@ permalink: /about/
 <section class="section values-section"><div class="container">
   <div class="section-heading"><div><h2>What we focus on</h2></div></div>
   <div class="value-grid">
-    <article><h3>Clear communication</h3><p>Discussing the scope, materials and timing of your project before work begins.</p></article>
-    <article><h3>Careful installation</h3><p>Paying attention to fence alignment, framing, gate operation and how the layout fits the property.</p></article>
-    <article><h3>Respect for your property</h3><p>Planning access and working around existing landscaping, structures and other features of your yard.</p></article>
+    {% for value in about.values %}<article><h3>{{ value.title }}</h3><p>{{ value.description }}</p></article>{% endfor %}
   </div>
 </div></section>

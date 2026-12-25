@@ -1,0 +1,26 @@
+{
+  "title": "About Dixon’s Quality Fences",
+  "intro": "An owner-operated fencing business based in Pensacola, serving residential and commercial clients throughout Northwest Florida.",
+  "photo": "/assets/img/projects/stained-cedar-wooded-yard/01.webp",
+  "photoAlt": "Stained wood fence following the edge of a mature garden",
+  "heading": "Our approach",
+  "paragraphs": [
+    "The owner works directly on every job, bringing in additional help based on the size and scope of the project.",
+    "We install wood, aluminum, chain link and vinyl fencing, specialize in privacy fencing and custom gates, and repair, replace or remove existing fences.",
+    "We take the time to understand your property, explain the options and discuss the work before getting started. From the posts and framing to gate hardware and finished alignment, we pay attention to how your fence looks and functions."
+  ],
+  "values": [
+    {
+      "title": "Clear communication",
+      "description": "Discussing the scope, materials and timing of your project before work begins."
+    },
+    {
+      "title": "Careful installation",
+      "description": "Paying attention to fence alignment, framing, gate operation and how the layout fits the property."
+    },
+    {
+      "title": "Respect for your property",
+      "description": "Planning access and working around existing landscaping, structures and other features of your yard."
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 ---
 layout: layouts/project.njk
 pagination:
-  data: projects
+  data: view.projects
   size: 1
   alias: project
 permalink: /projects/{{ project.slug }}/index.html
 eleventyComputed:
-  title: "{{ project.title | safe }}"
-  description: "{{ project.intro | safe }}"
+  title: "{{ project.title  }}"
+  description: "{{ project.intro  }}"
 ---

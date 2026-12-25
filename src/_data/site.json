@@ -1,24 +1,24 @@
 {
   "name": "Dixon’s Quality Fences LLC",
   "shortName": "Dixon’s Quality Fences",
-  "tagline": "Fence installation and repair | Pensacola, FL & southern Alabama",
-  "phone": "",
-  "phoneDisplay": "",
+  "tagline": "Fence installation and repair | Northwest Florida",
+  "phone": "+14482404170",
+  "phoneDisplay": "(448) 240-4170",
   "email": "dixonsqualityfences@gmail.com",
   "location": "Pensacola, Florida",
-  "serviceArea": "Northwest Florida and southern Alabama",
+  "serviceArea": "Northwest Florida",
   "primaryColor": "#012D59",
-  "description": "Family-owned fencing company serving Pensacola, Northwest Florida and nearby southern Alabama communities. Wood and aluminum fencing, custom gates, repair, replacement and removal.",
-  "serviceAreaDetail": "We serve communities in Northwest Florida and southern Alabama, generally within about an hour’s drive of Pensacola, depending on the project. Contact us with your city or ZIP code to confirm availability.",
+  "description": "Owner-operated residential and commercial fence installation, repair, replacement and removal in Northwest Florida. Wood, aluminum, chain link, vinyl and custom gates.",
+  "serviceAreaDetail": "Based in Pensacola, we serve communities throughout Northwest Florida. Contact us with your city or ZIP code to discuss availability.",
   "url": "",
   "homeTitle": "Pensacola Fence Installation & Repair | Dixon’s Quality Fences",
-  "homepage": {
-    "heroProject": "eight-foot-privacy-fence",
-    "heroPhoto": "02.webp",
-    "featuredProjects": [
-      "cedar-privacy-fence-and-gate",
-      "four-foot-aluminum-fence",
-      "dual-height-cedar-fence"
-    ]
-  }
+  "hours": "Monday–Friday, 7 AM–4 PM",
+  "facebook": "https://www.facebook.com/p/Dixons-Quality-Fences-LLC-61587165292304/",
+  "estimatePolicy": "Free estimates within a 20-mile radius. Contact us to confirm whether your location qualifies.",
+  "experience": "8 years of fencing experience",
+  "founded": "January 2026",
+  "licensedInsured": true,
+  "permits": "We handle permits when required.",
+  "payments": "We accept electronic payments, checks and cash.",
+  "warranty": ""
 }

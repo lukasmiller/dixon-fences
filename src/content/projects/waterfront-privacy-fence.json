@@ -1,0 +1,64 @@
+{
+  "title": "4-foot waterfront fence & gate",
+  "type": "Wood privacy fencing",
+  "location": "Pensacola, FL",
+  "summary": "A 4-foot wood fence with a matching gate beside an elevated waterfront home.",
+  "intro": "A lower fence defines the side yard while keeping the waterfront views open.",
+  "body": "The fence follows the side yard around the home’s exterior stairs and pilings. A matching walk-through gate provides access, and the fence continues toward the marsh-side boundary near the dock.",
+  "highlights": [
+    "Four-foot wood fence and matching gate.",
+    "Fence transition beneath the elevated home.",
+    "Layout accommodates the carport, stairs and shoreline."
+  ],
+  "specs": [
+    {
+      "label": "Fence height",
+      "value": "4 ft"
+    },
+    {
+      "label": "Gate width",
+      "value": "4 ft"
+    },
+    {
+      "label": "Material",
+      "value": "Exterior-grade wood"
+    },
+    {
+      "label": "Style",
+      "value": "Dog-ear privacy"
+    },
+    {
+      "label": "Setting",
+      "value": "Waterfront property"
+    }
+  ],
+  "photos": [
+    {
+      "image": "/assets/img/projects/waterfront-privacy-fence/02.webp",
+      "alt": "Exterior corner of the low-profile fence beside the raised home",
+      "caption": "Exterior corner of the low-profile fence beside the raised home"
+    },
+    {
+      "image": "/assets/img/projects/waterfront-privacy-fence/03.webp",
+      "alt": "Inside view of the fence framing along the side yard",
+      "caption": "Inside view of the fence framing along the side yard"
+    },
+    {
+      "image": "/assets/img/projects/waterfront-privacy-fence/04.webp",
+      "alt": "Fence transition beneath the elevated home and beside the carport",
+      "caption": "Fence transition beneath the elevated home and beside the carport"
+    },
+    {
+      "image": "/assets/img/projects/waterfront-privacy-fence/01.webp",
+      "alt": "Fence return beside the driveway and marsh border",
+      "caption": "Fence return beside the driveway and marsh border"
+    },
+    {
+      "image": "/assets/img/projects/waterfront-privacy-fence/05.webp",
+      "alt": "Wood fence terminating near the shoreline and dock",
+      "caption": "Wood fence terminating near the shoreline and dock"
+    }
+  ],
+  "published": true,
+  "order": 50
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Wood fencing",
+    "description": "Available in different heights and styles for privacy and property boundaries, with matching wood gates.",
+    "photo": "/assets/img/projects/dual-height-cedar-fence/02.webp",
+    "photoAlt": "Stained cedar fence surrounding a residential backyard",
+    "project": "dual-height-cedar-fence"
+  },
+  {
+    "name": "Aluminum fencing",
+    "description": "An open, ornamental fence that defines your property without blocking views of the yard.",
+    "photo": "/assets/img/projects/four-foot-aluminum-fence/02.webp",
+    "photoAlt": "Black ornamental aluminum fence enclosing a front lawn",
+    "project": "four-foot-aluminum-fence"
+  },
+  {
+    "name": "Chain link fencing",
+    "description": "A practical option for defining residential and commercial property boundaries.",
+    "photo": "",
+    "photoAlt": "",
+    "project": ""
+  },
+  {
+    "name": "Vinyl fencing",
+    "description": "A fencing option available in a range of styles for privacy and property boundaries.",
+    "photo": "",
+    "photoAlt": "",
+    "project": ""
+  }
+]

@@ -1,55 +1,41 @@
-# Dixon’s Quality Fences
+# Dixon’s Quality Fences LLC
 
-A static, responsive website for a family-owned fence business serving Northwest Florida and nearby southern Alabama communities. Built with Eleventy 3, shared Nunjucks layouts, JSON content, CSS and lightweight JavaScript.
+Owner-operated fencing business website. Static Eleventy 3 + Nunjucks, deployed to Cloudflare Pages from GitHub. Version 2 adds Sveltia CMS, content validation and responsive image generation.
 
 ## Local development
 
-Node.js 20 or newer is required.
+Requires Node.js 20.9+ (Node 22 LTS recommended), npm and Git.
 
 ```bash
 npm ci
 npm run build
-npm run check
 npm run start
 ```
 
-Open http://localhost:8080. Stop the development server with Ctrl+C.
+Open the URL printed by Eleventy. Stop with Ctrl+C. Build output is `_site/`. Production builds clean old output, optimize photographs and verify links/assets/pages. Do not commit `node_modules/`, `_site/` or `.cache/`. The first build may take a little longer while photographs are processed.
 
-For a production build use `npm run clean && npm run build && npm run check`. The check script verifies internal URLs, local images, page output and deployment files without any extra dependencies. Eleventy generates `_site/` (16 HTML pages at release, plus images and assets). Project and service pages are generated from centralized data; only add entries to the JSON files rather than duplicating pages.
+## Cloudflare Pages
 
-## Deployment (existing Cloudflare Pages project)
-
-Keep your existing GitHub repository and Cloudflare Pages project:
+- Git repository: `lukasmiller/dixon-fences`
 - Production branch: `main`
-- Build command: `npm run build`
-- Build output directory: `_site`
 - Root directory: repository root
-- Node.js: 20 or newer
+- Build command: `npm run build`
+- Output directory: `_site`
+- Node version: 22 (or a compatible newer supported version)
 
-Commit the source files (including `src/_headers` and `src/_redirects`), `scripts/`, `package.json`, `package-lock.json`, `.eleventy.js` and documentation. Do not commit `node_modules/` or `_site/`. A push to the connected branch triggers a new Cloudflare Pages build.
+## Content management
 
-## Maintain the site
+See [CMS-SETUP.md](CMS-SETUP.md) for deploying and configuring authentication, and [OWNER-HANDOFF.md](OWNER-HANDOFF.md) for the business owner's instructions.
 
-Start with **OWNER-HANDOFF.md** for the verification checklist and where to edit content.
+- `src/admin/`: CMS shell and configuration; no private credentials.
+- `src/content/projects/*.json`: one file per project; filename defines the stable URL.
+- `src/_data/`: shared business information and editable website content.
+- `src/assets/img/projects/`: project originals and CMS photo uploads.
+- `src/_includes/`: shared layouts and partials.
+- `src/assets/css/`, `src/assets/js/`: public site's design and interactions.
+- `lib/content.cjs`: validates content and creates optimized image variants.
+- `scripts/check-build.cjs`: verifies static build.
 
-- `src/_data/site.json`: business details, canonical URL, homepage hero photo and featured project slugs.
-- `src/_data/projects.json`: project portfolio and specifications. Each entry gets a detail page with a photo gallery. Its first photo is automatically the card and detail-page cover. The homepage project selection is controlled by `site.homepage.featuredProjects` in `site.json`, independently of the portfolio order.
-- `src/_data/services.json`: fencing services and generated service detail pages.
-- `src/_data/testimonials.json`: approved real customer reviews, displayed when populated; no fictional testimonials are published.
-- `src/_includes/`: shared HTML layouts and components.
-- `src/assets/css/site.css`: responsive design and brand colors.
-- `src/assets/js/site.js`: mobile navigation, project photo viewer, and contact form protection.
-- `src/_redirects`: Cloudflare redirects for retired portfolio URLs.
-- `src/robots.11ty.js` and `src/sitemap.11ty.js`: generated crawler files.
-- `src/_headers`: basic static-site response headers.
-- `scripts/check-build.cjs`: production output checks.
+The npm-pinned Sveltia CMS distribution is copied into the build output. It is not fetched from a third-party CDN at runtime. Keep dependencies current and test upgrades before deploying. The CMS makes GitHub commits rather than directly changing live Cloudflare files. If a build fails, the previous successful deployment stays live.
 
-The online inquiry form is intentionally disabled until a backend is connected. The email links remain available. The owner should verify all public business details before launching.
-
-## Final public domain
-
-Once the final public domain is connected, set `url` in `src/_data/site.json` to the complete HTTPS origin, such as `https://example.com` (replace with your actual domain). That enables canonical links, social preview image URLs, a generated sitemap and the sitemap reference in robots.txt. Leave it blank until the domain has been confirmed. After changing the domain, run a clean build so no stale sitemap is left behind. The site already has unique page titles and descriptions and basic business structured data, without any invented review ratings.
-
-## Photos
-
-The homepage hero uses the close-up of the finished picket face from the 8-foot backyard privacy fence project. The homepage features the cedar privacy fence and gate, black aluminum fence, and dual-height stained cedar fence; all project entries are available in the portfolio. All portfolio photos came from the supplied project archive and are exported as optimized WebP images. Full-size web files fit within 1800 pixels; thumbnails fit within 740 pixels. Embedded metadata was removed. Keep the original high-resolution photos separately. New gallery photos should follow the same organization and include descriptive captions.
+The contact form is deliberately disabled; customers can call or email. Do not activate it without a tested submission endpoint, server-side validation and anti-spam controls.

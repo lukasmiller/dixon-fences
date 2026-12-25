@@ -1,0 +1,45 @@
+{
+  "title": "6- and 4-foot stained cedar fence",
+  "type": "Wood privacy fencing",
+  "location": "Pensacola, FL",
+  "summary": "Stained cedar fencing with taller backyard sections and lower fencing at the front and sides.",
+  "intro": "The fence uses different heights to provide backyard privacy while keeping views open around the front and side yard.",
+  "body": "The 6-foot stained cedar sections enclose the backyard, while 4-foot sections continue around the front and side yard. The same cedar-tone stain and dog-ear pickets are used throughout.",
+  "highlights": [
+    "Different fence heights for privacy and visibility.",
+    "Matching pickets and cedar-tone stain.",
+    "Three-rail framing on the taller sections and two rails on the lower sections."
+  ],
+  "specs": [
+    {
+      "label": "Fence heights",
+      "value": "6 ft and 4 ft"
+    },
+    {
+      "label": "Material",
+      "value": "Stained cedar"
+    },
+    {
+      "label": "Style",
+      "value": "Dog-ear privacy"
+    },
+    {
+      "label": "Finish",
+      "value": "Warm cedar-tone stain"
+    }
+  ],
+  "photos": [
+    {
+      "image": "/assets/img/projects/dual-height-cedar-fence/02.webp",
+      "alt": "Six-foot stained cedar fence and three-rail framing at the backyard corner",
+      "caption": "Six-foot stained cedar fence and three-rail framing at the backyard corner"
+    },
+    {
+      "image": "/assets/img/projects/dual-height-cedar-fence/01.webp",
+      "alt": "Four-foot stained cedar boundary across the open lawn",
+      "caption": "Four-foot stained cedar boundary across the open lawn"
+    }
+  ],
+  "published": true,
+  "order": 30
+}

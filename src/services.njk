@@ -1,11 +1,11 @@
 ---
 layout: layouts/base.njk
 title: Services
-description: Wood and aluminum fence installation, replacement, repair and removal in Northwest Florida and southern Alabama.
+description: Residential and commercial fence installation, replacement, repair and removal in Northwest Florida.
 permalink: /services/
 ---
 {% set heading = "Fencing services" %}
-{% set intro = "We install wood and aluminum fences, build custom wood gates, and repair, replace or remove existing fencing." %}
+{% set intro = "We install wood, aluminum, chain link and vinyl fences, build custom gates, and repair, replace or remove existing fencing." %}
 {% set breadcrumb = true %}
 {% include "partials/page-hero.njk" %}
 <section class="section">
@@ -19,9 +19,10 @@ permalink: /services/
   </div>
 </section>
 <section class="section values-section"><div class="container">
-  <div class="section-heading"><div><h2>Fencing materials</h2></div><p>See examples of wood and aluminum fences from our completed projects.</p></div>
+  <div class="section-heading"><div><h2>Fencing materials</h2></div><p>Choose from a range of materials for residential and commercial properties.</p></div>
   <div class="material-grid">
-    <article><img src="/assets/img/projects/dual-height-cedar-fence/02-thumb.webp" width="740" height="555" alt="Stained cedar fence surrounding a residential backyard" loading="lazy"><div><h3>Wood fencing</h3><p>Available in different heights and styles for privacy and property boundaries, with matching wood gates.</p><a class="underlined-link" href="/projects/dual-height-cedar-fence/">View a wood fence project <span aria-hidden="true">→</span></a></div></article>
-    <article><img src="/assets/img/projects/four-foot-aluminum-fence/02-thumb.webp" width="740" height="555" alt="Black ornamental aluminum fence enclosing a front lawn" loading="lazy"><div><h3>Aluminum fencing</h3><p>An open, ornamental fence that defines your property without blocking views of the yard.</p><a class="underlined-link" href="/projects/four-foot-aluminum-fence/">View an aluminum fence project <span aria-hidden="true">→</span></a></div></article>
+    {% for material in view.materials %}
+    <article>{% if material.photo %}<img src="{{ material.photo.thumb }}" srcset="{{ material.photo.srcset }}" sizes="(max-width: 540px) 90vw, 550px" width="{{ material.photo.width }}" height="{{ material.photo.height }}" alt="{{ material.photo.alt }}" loading="lazy">{% endif %}<div><h3>{{ material.name }}</h3><p>{{ material.description }}</p>{% if material.project %}<a class="underlined-link" href="/projects/{{ material.project }}/">View a project <span aria-hidden="true">→</span></a>{% endif %}</div></article>
+    {% endfor %}
   </div>
 </div></section>

@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="{{ site.shortName }}">
   <meta property="og:locale" content="en_US">
   {% if site.url and page.url != "/404.html" %}
-  {% set socialPhoto = project.photos[0] if project else (projects | projectBySlug(site.homepage.heroProject) | projectPhoto(site.homepage.heroPhoto)) %}
+  {% set socialPhoto = project.photos[0] if project else view.hero %}
   <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
   <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
   <meta property="og:image" content="{{ socialPhoto.src | absoluteUrl(site.url) }}">

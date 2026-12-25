@@ -1,23 +1,22 @@
 ---
 layout: layouts/base.njk
 title: Home
-description: Family-owned fence installation, repair, replacement and removal serving Pensacola, Northwest Florida and nearby southern Alabama communities.
+description: Owner-operated fence installation, repair, replacement and removal for homes and businesses in Northwest Florida.
 permalink: /
 ---
 <section class="hero">
-  {% set heroProject = projects | projectBySlug(site.homepage.heroProject) %}
-  {% set heroPhoto = heroProject | projectPhoto(site.homepage.heroPhoto) %}
-  {% if heroPhoto %}<img class="hero-background" src="{{ heroPhoto.src }}" srcset="{{ heroPhoto.thumb }} {{ heroPhoto.thumbWidth }}w, {{ heroPhoto.src }} {{ heroPhoto.width }}w" sizes="(max-width: 800px) 750px, 100vw" width="{{ heroPhoto.width }}" height="{{ heroPhoto.height }}" alt="" fetchpriority="high" decoding="async">{% endif %}
+  {% set heroPhoto = view.hero %}
+  <img class="hero-background" src="{{ heroPhoto.src }}" srcset="{{ heroPhoto.srcset }}" sizes="(max-width: 800px) 750px, 100vw" width="{{ heroPhoto.width }}" height="{{ heroPhoto.height }}" alt="" fetchpriority="high" decoding="async">
   <div class="container hero-layout">
     <div class="hero-content">
-      <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Serving Northwest Florida &amp; southern Alabama</p>
-      <h1>Fence installation<br><em>&amp; repair.</em></h1>
-      <p class="hero-copy">Dixon’s Quality Fences is a family-owned business based in Pensacola. We install new fences, build gates, and repair, replace or remove existing fencing.</p>
+      <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Serving {{ site.serviceArea }}</p>
+      <h1>{{ homepage.heroHeading }}<br><em>{{ homepage.heroAccent }}</em></h1>
+      <p class="hero-copy">{{ homepage.heroCopy }}</p>
       <div class="hero-actions">
         <a class="button button-accent" href="/contact/">Request an estimate <span aria-hidden="true">→</span></a>
         <a class="text-link text-link-light" href="/projects/">View our work <span aria-hidden="true">↗</span></a>
       </div>
-      <ul class="hero-proof"><li>Wood privacy fences</li><li>Aluminum fencing</li><li>Custom wood gates</li></ul>
+      <ul class="hero-proof">{% if site.licensedInsured %}<li>Licensed &amp; insured</li>{% endif %}{% if site.experience %}<li>{{ site.experience }}</li>{% endif %}<li>Residential &amp; commercial</li></ul>
     </div>
   </div>
 </section>
@@ -26,7 +25,7 @@ permalink: /
   <div class="container">
     <div class="section-heading">
       <div><h2>Our fencing services</h2></div>
-      <p>We’ll help you choose the right materials and layout for a new fence, or assess what needs to be repaired or replaced.</p>
+      <p>{{ homepage.servicesIntro }}</p>
     </div>
     <div class="service-grid">
       {% for service in services %}
@@ -41,30 +40,28 @@ permalink: /
   </div>
 </section>
 
-<section class="section projects-section">
+{% if view.featured.length %}<section class="section projects-section">
   <div class="container">
     <div class="section-heading">
       <div><h2>Our work</h2></div>
-      <p>Browse our completed installations to see examples of wood privacy fences, ornamental aluminum fencing, and custom gates.</p>
+      <p>{{ homepage.projectsIntro }}</p>
     </div>
     <div class="project-grid">
-      {% for slug in site.homepage.featuredProjects %}{% set project = projects | projectBySlug(slug) %}{% if project %}{% include "partials/project-card.njk" %}{% endif %}{% endfor %}
+      {% for project in view.featured %}{% include "partials/project-card.njk" %}{% endfor %}
     </div>
     <div class="section-end-link"><a class="button button-primary" href="/projects/">View all projects <span aria-hidden="true">→</span></a></div>
   </div>
-</section>
+</section>{% endif %}
 
 <section class="section section-about">
   <div class="container split-layout">
     <div class="about-visual">
-      <img class="about-main-image" src="/assets/img/projects/waterfront-privacy-fence/02-thumb.webp" srcset="/assets/img/projects/waterfront-privacy-fence/02-thumb.webp 555w, /assets/img/projects/waterfront-privacy-fence/02.webp 1350w" sizes="(max-width: 800px) 96vw, 550px" alt="Low-profile wood fence around the yard of a raised waterfront home" width="1350" height="1800" loading="lazy" decoding="async">
+      {% set photo = view.homeAbout %}<img class="about-main-image" src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 800px) 96vw, 550px" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
     </div>
     <div class="section-copy">
       <p class="eyebrow">About Dixon’s Quality Fences</p>
-      <h2>A family-owned business in Pensacola</h2>
-      <p>We work directly with homeowners to understand what they need, whether that’s more privacy, a boundary for the yard, or repairs to an existing fence.</p>
-      <p>{{ site.serviceAreaDetail }}</p>
-      <p>We’ll explain your options, answer questions and agree on the details before getting started.</p>
+      <h2>{{ homepage.aboutHeading }}</h2>
+      {% for paragraph in homepage.aboutParagraphs %}<p>{{ paragraph }}</p>{% endfor %}<p>{{ site.serviceAreaDetail }}</p>
       <a class="underlined-link" href="/about/">About us <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -72,11 +69,9 @@ permalink: /
 
 <section class="section philosophy-section">
   <div class="container philosophy-layout">
-    <div class="philosophy-heading"><h2>What to expect</h2><p>Here’s how we work with you from the initial conversation to the finished fence.</p></div>
+    <div class="philosophy-heading"><h2>What to expect</h2><p>{{ homepage.processIntro }}</p></div>
     <ul class="principles">
-      <li><div><h3>Initial conversation</h3><p>Tell us where the property is, what you need, and whether there’s an existing fence.</p></div></li>
-      <li><div><h3>Planning and estimate</h3><p>We’ll review the property, talk through materials and gate placement, and provide an estimate for the agreed work.</p></div></li>
-      <li><div><h3>Installation or repair</h3><p>We’ll coordinate the work with you and check the alignment, gate operation and finished details.</p></div></li>
+      {% for step in homepage.steps %}<li><div><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div></li>{% endfor %}
     </ul>
   </div>
 </section>
@@ -87,11 +82,10 @@ permalink: /
   <div class="container faq-layout">
     <div class="faq-intro"><h2>Frequently asked questions</h2><a class="underlined-link" href="/contact/">Contact us <span aria-hidden="true">→</span></a></div>
     <div class="faq-list">
-      <details><summary>What kinds of fences do you install?</summary><p>We install wood privacy fencing, ornamental aluminum fencing and custom wood gates. We can discuss fence heights, materials and styles based on your property.</p></details>
-      <details><summary>Can you repair my existing fence?</summary><p>Yes. Depending on the condition of the fence, we may be able to repair damaged posts, boards, rails or gates without replacing the entire fence.</p></details>
-      <details><summary>Can you remove my old fence?</summary><p>Yes. We offer fence removal as part of a replacement or as a separate project. We’ll discuss the existing materials, access and disposal arrangements with you.</p></details>
       <details><summary>What areas do you serve?</summary><p>{{ site.serviceAreaDetail }}</p></details>
-      <details><summary>How do I get an estimate?</summary><p>Contact us with your city or ZIP code and a brief description of the work you need. Photos and approximate measurements are helpful if you have them.</p></details>
+      <details><summary>Do you offer free estimates?</summary><p>{{ site.estimatePolicy }}</p></details>
+      {% for faq in faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}
+      {% if site.warranty %}<details><summary>Do you offer a warranty?</summary><p>{{ site.warranty }}</p></details>{% endif %}
     </div>
   </div>
 </section>

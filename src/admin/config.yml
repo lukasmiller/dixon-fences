@@ -1,0 +1,449 @@
+# Sveltia CMS — public settings only. Secrets live in the authentication Worker.
+backend:
+  name: github
+  repo: lukasmiller/dixon-fences
+  branch: main
+  base_url: https://dixon-fences-cms-auth.lukas-miller.workers.dev
+  auth_methods:
+  - oauth
+media_folder: src/assets/img/projects
+public_folder: /assets/img/projects
+media_libraries:
+  all:
+    max_file_size: 26214400
+    slugify_filename: true
+    filename_template: '{{year}}{{month}}{{day}}-{{uuid_short}}'
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1800
+        height: 1800
+slug:
+  encoding: ascii
+  clean_accents: true
+  lowercase: true
+collections:
+- name: projects
+  label: Projects
+  fields:
+  - name: title
+    label: Project title
+    widget: string
+  - name: type
+    label: Fence type
+    widget: string
+    hint: 'Example: Wood privacy fencing'
+  - name: location
+    label: City and state
+    widget: string
+    default: Pensacola, FL
+  - name: summary
+    label: Card summary
+    widget: text
+    hint: A short factual description for the project card.
+  - name: intro
+    label: Page introduction
+    widget: text
+  - name: body
+    label: Project description
+    widget: text
+  - name: published
+    label: Show on the website
+    widget: boolean
+    default: true
+    hint: Turn off to remove this project from the public portfolio without deleting
+      it.
+  - name: order
+    label: Display order
+    widget: number
+    value_type: int
+    default: 1000
+    min: 1
+    hint: Lower numbers appear earlier. New projects appear at the end by default.
+  - name: highlights
+    label: Highlights
+    widget: list
+    field:
+      name: item
+      label: Text
+      widget: string
+    required: false
+  - name: specs
+    label: Specifications
+    widget: list
+    fields:
+    - name: label
+      label: Label
+      widget: string
+    - name: value
+      label: Value
+      widget: string
+    required: false
+  - name: photos
+    label: Project photos
+    widget: list
+    fields:
+    - name: image
+      label: Photo
+      widget: image
+      choose_url: false
+    - name: alt
+      label: Photo description
+      widget: string
+      hint: Briefly describe the visible fence, gate or property feature.
+    - name: caption
+      label: Caption
+      widget: string
+      required: false
+    min: 1
+    max: 20
+    hint: The first image is the cover. Drag to reorder.
+  folder: src/content/projects
+  extension: json
+  format: json
+  create: true
+  delete: false
+  slug:
+    template: '{{slug}}'
+    editable:
+    - create
+  preview_path: projects/{{slug}}/
+  summary: '{{title}} — {{location}}'
+  editor:
+    preview: false
+- name: business
+  label: Website content
+  files:
+  - name: site
+    label: Business information
+    file: src/_data/site.json
+    fields:
+    - name: name
+      label: Business name
+      widget: string
+    - name: shortName
+      label: Short business name
+      widget: string
+    - name: tagline
+      label: Tagline
+      widget: string
+    - name: phone
+      label: Phone (international format)
+      widget: string
+      hint: 'Example: +14482404170'
+      pattern:
+      - ^\+[1-9][0-9]{7,14}$
+      - Use international format including +1.
+    - name: phoneDisplay
+      label: Phone (display format)
+      widget: string
+    - name: email
+      label: Email address
+      widget: string
+    - name: location
+      label: Base location
+      widget: string
+    - name: serviceArea
+      label: Service area
+      widget: string
+    - name: primaryColor
+      label: Brand color
+      widget: hidden
+      default: '#012D59'
+    - name: description
+      label: Default search description
+      widget: text
+    - name: serviceAreaDetail
+      label: Service area details
+      widget: text
+    - name: url
+      label: Website address
+      widget: string
+      required: false
+      hint: Leave empty until the permanent domain is ready. Use the full HTTPS address,
+        without a path.
+    - name: homeTitle
+      label: Homepage browser / search title
+      widget: string
+    - name: hours
+      label: Business hours
+      widget: string
+    - name: facebook
+      label: Facebook page
+      widget: string
+      required: false
+    - name: estimatePolicy
+      label: Estimate policy
+      widget: text
+    - name: experience
+      label: Experience
+      widget: string
+      required: false
+    - name: founded
+      label: Business founded
+      widget: string
+      required: false
+    - name: licensedInsured
+      label: Licensed and insured
+      widget: boolean
+      default: true
+    - name: permits
+      label: Permits policy
+      widget: text
+      required: false
+    - name: payments
+      label: Payment methods
+      widget: text
+      required: false
+    - name: warranty
+      label: Warranty
+      widget: text
+      required: false
+      hint: Leave blank unless the owner has approved the exact written terms.
+    format: json
+    preview_path: ''
+  - name: homepage
+    label: Homepage
+    file: src/_data/homepage.json
+    fields:
+    - name: heroImage
+      label: Hero background
+      widget: image
+      choose_url: false
+    - name: heroImageAlt
+      label: Photo description
+      widget: string
+      hint: Describe what is shown in the image for accessibility.
+    - name: heroHeading
+      label: Headline
+      widget: string
+    - name: heroAccent
+      label: Headline accent
+      widget: string
+    - name: heroCopy
+      label: Intro text
+      widget: text
+    - name: featuredProjects
+      label: Featured projects
+      widget: relation
+      collection: projects
+      value_field: '{{slug}}'
+      display_fields:
+      - title
+      - location
+      search_fields:
+      - title
+      - location
+      - type
+      multiple: true
+      max: 3
+      required: false
+      hint: Choose up to three projects. If fewer are available, other published projects
+        fill the space.
+    - name: servicesIntro
+      label: Services introduction
+      widget: text
+    - name: projectsIntro
+      label: Projects introduction
+      widget: text
+    - name: aboutImage
+      label: About section photo
+      widget: image
+      choose_url: false
+    - name: aboutImageAlt
+      label: Photo description
+      widget: string
+      hint: Describe what is shown in the image for accessibility.
+    - name: aboutHeading
+      label: About section heading
+      widget: string
+    - name: aboutParagraphs
+      label: About section paragraphs
+      widget: list
+      required: true
+      field:
+        name: item
+        label: Paragraph
+        widget: text
+      min: 1
+    - name: processIntro
+      label: Process introduction
+      widget: text
+    - name: steps
+      label: Process steps
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      min: 1
+    format: json
+    preview_path: ''
+  - name: about
+    label: About page
+    file: src/_data/about.json
+    fields:
+    - name: title
+      label: Page heading
+      widget: string
+    - name: intro
+      label: Introduction
+      widget: text
+    - name: photo
+      label: About photo
+      widget: image
+      choose_url: false
+    - name: photoAlt
+      label: Photo description
+      widget: string
+      hint: Describe what is shown in the image for accessibility.
+    - name: heading
+      label: Section heading
+      widget: string
+    - name: paragraphs
+      label: Body paragraphs
+      widget: list
+      field:
+        name: item
+        label: Paragraph
+        widget: text
+      min: 1
+    - name: values
+      label: Approach
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      min: 1
+    format: json
+    preview_path: about/
+  editor:
+    preview: false
+- name: services
+  label: Services
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: slug
+    label: Page URL slug
+    widget: string
+    readonly: true
+  - name: summary
+    label: Card summary
+    widget: text
+  - name: detail
+    label: Service details
+    widget: text
+  - name: icon
+    label: Icon
+    widget: select
+    options:
+    - fence
+    - refresh
+    - wrench
+    - layers
+  - name: features
+    label: Features
+    widget: list
+    field:
+      name: item
+      label: Text
+      widget: string
+    min: 1
+  - name: heading
+    label: Section heading
+    widget: string
+  - name: estimatePrompt
+    label: Estimate guidance
+    widget: text
+  file: src/_data/services.json
+  format: json
+  editor:
+    preview: false
+  identifier_field: title
+  create: false
+  delete: false
+- name: materials
+  label: Fence materials
+  fields:
+  - name: name
+    label: Material name
+    widget: string
+  - name: description
+    label: Description
+    widget: text
+  - name: photo
+    label: Photo
+    widget: image
+    choose_url: false
+    required: false
+  - name: photoAlt
+    label: Photo description
+    widget: string
+    required: false
+  - name: project
+    label: Related project
+    widget: relation
+    collection: projects
+    value_field: '{{slug}}'
+    display_fields:
+    - title
+    - location
+    search_fields:
+    - title
+    - location
+    - type
+    required: false
+  file: src/_data/materials.json
+  format: json
+  editor:
+    preview: false
+  identifier_field: name
+  create: true
+  delete: true
+- name: faqs
+  label: FAQs
+  fields:
+  - name: question
+    label: Question
+    widget: string
+  - name: answer
+    label: Answer
+    widget: text
+  file: src/_data/faqs.json
+  format: json
+  editor:
+    preview: false
+  identifier_field: question
+  create: true
+  delete: true
+- name: testimonials
+  label: Customer reviews
+  fields:
+  - name: name
+    label: Customer name or approved initials
+    widget: string
+  - name: quote
+    label: Genuine customer review
+    widget: text
+    hint: Only publish a real review with permission. Do not make up testimonials.
+  - name: project
+    label: Project or location
+    widget: string
+    required: false
+  file: src/_data/testimonials.json
+  format: json
+  editor:
+    preview: false
+  identifier_field: name
+  create: true
+  delete: true

@@ -4,7 +4,7 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const root = path.resolve(process.argv[2] || "_site");
 const site = require("../src/_data/site.json");
-const projects = require("../src/_data/projects.json");
+const projects = fs.readdirSync(path.join(__dirname,"../src/content/projects")).filter(file => file.endsWith(".json")).map(file => ({slug:file.slice(0,-5),...JSON.parse(fs.readFileSync(path.join(__dirname,"../src/content/projects",file),"utf8"))})).filter(project => project.published !== false);
 const services = require("../src/_data/services.json");
 const navigation = require("../src/_data/navigation.json");
 const paths = [
@@ -31,7 +31,7 @@ function walk(dir) {
 }
 check(fs.existsSync(root), "Build directory not found. Run npm run build first.");
 if (!fs.existsSync(root)) { console.error(failures.join("\n")); process.exit(1); }
-const htmlFiles = walk(root).filter(file => file.endsWith(".html"));
+const htmlFiles = walk(root).filter(file => file.endsWith(".html") && !file.startsWith(path.join(root,"admin")+path.sep));
 check(htmlFiles.length === paths.length, "Unexpected HTML page count; clean and rebuild.");
 for (const url of paths) {
   const file = localFile(url);
@@ -50,12 +50,10 @@ for (const url of paths) {
 }
 for (const project of projects) {
   check(project.photos.length > 0, project.slug + ": missing gallery photos");
-  for (const photo of project.photos) {
-    check(Boolean(photo.alt && photo.caption && photo.width && photo.height && photo.thumbWidth && photo.thumbHeight), project.slug + ": incomplete photo data");
-    verifyLocal(photo.src, project.slug);
-    verifyLocal(photo.thumb, project.slug);
-  }
+  const html = fs.readFileSync(localFile("/projects/"+project.slug+"/"),"utf8");
+  check(html.includes("/assets/img/optimized/"),project.slug+": optimized photos missing");
 }
+for (const file of ["admin/index.html","admin/config.yml","admin/cms/sveltia-cms.js"]) check(fs.existsSync(path.join(root,file)), "Missing " + file);
 for (const file of ["robots.txt", "_redirects", "_headers"]) check(fs.existsSync(path.join(root,file)), "Missing " + file);
 const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
 if (site.url) {
