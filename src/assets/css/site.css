@@ -249,6 +249,14 @@ ul { padding-left: 1.2em; }
 .form-grid textarea { resize: vertical; }
 .form-grid .button:disabled { background: #d6dfe7; color: #526478; }
 .full-field { grid-column: 1/-1; }
+.contact-form [hidden] { display: none !important; }
+.contact-trap { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#contact-turnstile { min-width: 0; }
+.contact-privacy { font-size: 13px; color: var(--muted); margin: 0; }
+.form-status { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.form-status:not(:empty) { margin-top: 18px; }
+.form-status[data-state="success"] { padding: 13px 15px; background: #e5f3e8; border-left: 3px solid #28713f; color: #205632; }
+.form-status[data-state="error"] { padding: 13px 15px; background: #faeae7; border-left: 3px solid #a23829; color: #77281f; }
 @media (max-width: 1050px) {
   .brand { flex-basis: 190px; width: 190px; }
   .primary-nav { gap: 18px; }

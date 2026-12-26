@@ -30,10 +30,6 @@
     });
   }
 
-  // The form is disabled until a submission endpoint is configured.
-  const form = document.querySelector("#project-form");
-  if (form) form.addEventListener("submit", event => event.preventDefault());
-
   const dialog = document.querySelector(".photo-dialog");
   const links = [...document.querySelectorAll("[data-gallery='project']")];
   if (!dialog || !links.length || typeof dialog.showModal !== "function") return;
