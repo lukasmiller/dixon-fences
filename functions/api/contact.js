@@ -82,6 +82,14 @@ function validate(data) {
   };
 }
 
+// Log only a fixed classification, never request details, secrets or tokens.
+function failureKind(error) {
+  if (error?.name === "AbortError" || error?.name === "TimeoutError") return "timeout";
+  if (typeof error?.message === "string" && error.message.includes("Illegal invocation")) return "illegal_invocation";
+  if (error?.name === "TypeError") return "network_or_runtime";
+  return "unexpected";
+}
+
 async function postJson(fetcher, url, body, headers = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
@@ -93,13 +101,22 @@ async function postJson(fetcher, url, body, headers = {}) {
       signal: controller.signal,
       redirect: "error"
     });
-    return { ok: response.ok, data: await response.json() };
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      // Do not log or return raw upstream content.
+      return { ok: false, status: response.status, malformed: true, data: null };
+    }
+    return { ok: response.ok, status: response.status, data };
   } finally {
     clearTimeout(timer);
   }
 }
 
-export async function handleContact(request, env, fetcher = fetch) {
+// Keep the runtime's global fetch receiver attached. Calling an extracted
+// Workers fetch function can throw "Illegal invocation".
+export async function handleContact(request, env, fetcher = (url, init) => globalThis.fetch(url, init)) {
   const url = new URL(request.url);
   if (url.origin !== ORIGIN || url.pathname !== "/api/contact") {
     return json({ error: "not_found" }, 404);
@@ -129,11 +146,27 @@ export async function handleContact(request, env, fetcher = fetch) {
       response: inquiry.token,
       ...(ip ? { remoteip: ip } : {})
     });
-    if (!verification.ok || verification.data?.success !== true ||
+    if (!verification.ok) {
+      console.warn("Contact form: Turnstile upstream failure", {
+        status: verification.status, malformed: Boolean(verification.malformed)
+      });
+      return json({ error: "verification_unavailable" }, 503);
+    }
+    if (verification.data?.success !== true ||
         verification.data.hostname !== HOST || verification.data.action !== ACTION) {
+      const knownCodes = ["missing-input-secret", "invalid-input-secret", "missing-input-response",
+        "invalid-input-response", "bad-request", "timeout-or-duplicate", "internal-error"];
+      const codes = Array.isArray(verification.data?.["error-codes"])
+        ? verification.data["error-codes"].filter(code => knownCodes.includes(code)) : [];
+      console.warn("Contact form: Turnstile rejected verification", {
+        codes,
+        hostnameMatched: verification.data?.hostname === HOST,
+        actionMatched: verification.data?.action === ACTION
+      });
       return json({ error: "verification" }, 403);
     }
-  } catch {
+  } catch (error) {
+    console.warn("Contact form: Turnstile request failed", { reason: failureKind(error) });
     return json({ error: "verification_unavailable" }, 503);
   }
 
@@ -162,11 +195,15 @@ export async function handleContact(request, env, fetcher = fetch) {
       Array.isArray(list) && list.includes(TO));
     if (!delivery.ok || delivery.data?.success !== true ||
         !result?.message_id || !accepted) {
-      console.warn("Contact form: email API rejected request");
+      const errorCodes = Array.isArray(delivery.data?.errors)
+        ? delivery.data.errors.map(error => error?.code).filter(Number.isInteger).slice(0, 5) : [];
+      console.warn("Contact form: email API rejected request", {
+        status: delivery.status, malformed: Boolean(delivery.malformed), errorCodes
+      });
       return json({ error: "delivery" }, 502);
     }
-  } catch {
-    console.warn("Contact form: email API unavailable");
+  } catch (error) {
+    console.warn("Contact form: email API unavailable", { reason: failureKind(error) });
     return json({ error: "delivery" }, 502);
   }
   return json({ success: true });

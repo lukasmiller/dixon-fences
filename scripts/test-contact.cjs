@@ -114,7 +114,7 @@ test("failed or mismatched challenge cannot reach email service", async () => {
     "throw"
   ]) {
     const { response, calls } = await handle(post(), { verify });
-    assert.equal(response.status, verify === "throw" ? 503 : 403);
+    assert.equal(response.status, verify === "throw" || verify instanceof Response ? 503 : 403);
     assert.equal(calls.length, 1);
   }
 });
@@ -151,5 +151,26 @@ test("queued email is accepted; bounces, suppressed recipients and failures are 
     const { response, data } = await handle(post(), { email });
     assert.equal(response.status, 502);
     assert.deepEqual(data, { error: "delivery" });
+  }
+});
+
+test("production entry point preserves the Workers global fetch receiver", async () => {
+  const { onRequest } = await handler;
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  try {
+    globalThis.fetch = async function (url, init) {
+      "use strict";
+      if (this !== globalThis) throw new TypeError("Illegal invocation");
+      calls++;
+      assert.equal(init.method, "POST");
+      return Response.json(calls === 1 ? verification : emailResult);
+    };
+    const response = await onRequest({ request: post(), env });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { success: true });
+    assert.equal(calls, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });
