@@ -51,21 +51,28 @@
         return;
       }
       const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
-      const timer = setTimeout(() => reject(new Error("Turnstile unavailable")), 12000);
-      script.onload = () => {
-        if (window.turnstile && typeof window.turnstile.ready === "function") {
-          window.turnstile.ready(() => { clearTimeout(timer); resolve(); });
-        } else {
-          clearTimeout(timer);
-          reject(new Error("Turnstile unavailable"));
-        }
-      };
-      script.onerror = () => {
+      // The asynchronous API invokes this callback when ready. Do not call
+      // turnstile.ready() with an async/deferred Turnstile script.
+      const callbackName = "dixonContactTurnstileLoaded";
+      let settled = false;
+      const finish = error => {
+        if (settled) return;
+        settled = true;
         clearTimeout(timer);
-        reject(new Error("Turnstile unavailable"));
+        // On timeout, keep a harmless callback in case the script loads late.
+        window[callbackName] = () => {};
+        if (error) reject(error);
+        else resolve();
       };
+      const timer = setTimeout(() => finish(new Error("Turnstile unavailable")), 12000);
+      window[callbackName] = () => {
+        finish(window.turnstile && typeof window.turnstile.render === "function"
+          ? null : new Error("Turnstile unavailable"));
+      };
+      script.setAttribute("data-cfasync", "false");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=" + callbackName;
+      script.async = true;
+      script.onerror = () => finish(new Error("Turnstile unavailable"));
       document.head.appendChild(script);
     });
   }

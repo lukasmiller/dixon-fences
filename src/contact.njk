@@ -32,7 +32,7 @@ permalink: /contact/
         <label>Project type<select name="project" required><option value="">Choose a project type</option>{% for service in services %}<option>{{ service.title }}</option>{% endfor %}<option>Not sure yet</option></select></label>
         <label class="full-field">Project location<input type="text" name="location" placeholder="City or ZIP code" autocomplete="address-level2" maxlength="150" required></label>
         <label class="full-field">Tell us about the project<textarea name="message" rows="5" minlength="5" maxlength="3000" required></textarea></label>
-        <div class="contact-trap" aria-hidden="true"><label>Leave this field empty<input name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="contact-trap" aria-hidden="true" hidden><label>Leave this field empty<input name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="full-field" id="contact-turnstile"></div>
         <p class="full-field contact-privacy">We use your details to respond to your inquiry. Please do not include sensitive information.</p>
         <button class="button button-primary full-field" type="submit" disabled>Send inquiry</button>
@@ -41,4 +41,4 @@ permalink: /contact/
     </form>
   </div>
 </section>
-<script src="/assets/js/contact.js" defer></script>
+<script data-cfasync="false" src="/assets/js/contact.js?v=2" defer></script>
