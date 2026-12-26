@@ -99,7 +99,7 @@ async function postJson(fetcher, url, body, headers = {}) {
       headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify(body),
       signal: controller.signal,
-      redirect: "error"
+      redirect: "manual"
     });
     let data;
     try {
