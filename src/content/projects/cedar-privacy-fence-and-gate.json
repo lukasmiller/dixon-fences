@@ -5,6 +5,8 @@
   "summary": "A cedar privacy fence with three-rail framing and a matching wood gate.",
   "intro": "Natural cedar pickets provide privacy along the backyard perimeter, with a custom gate for side-yard access.",
   "body": "This 6-foot cedar privacy fence follows the backyard boundary. Three horizontal rails support the pickets, and a matching 4-foot gate provides access beside the house. Black hinges and a latch complement the natural cedar.",
+  "published": true,
+  "order": 10,
   "highlights": [
     "Three-rail framing along the perimeter.",
     "Matching walk-through gate with black hardware.",
@@ -43,11 +45,6 @@
       "caption": "Long cedar privacy fence with three-rail framing along the backyard"
     },
     {
-      "image": "/assets/img/projects/cedar-privacy-fence-and-gate/01.webp",
-      "alt": "Matching cedar gate with black hardware beside the house",
-      "caption": "Matching cedar gate with black hardware beside the house"
-    },
-    {
       "image": "/assets/img/projects/cedar-privacy-fence-and-gate/03.webp",
       "alt": "Inside view of the gate’s diagonal bracing",
       "caption": "Inside view of the gate’s diagonal bracing"
@@ -57,7 +54,5 @@
       "alt": "Exterior view of the walk-through gate",
       "caption": "Exterior view of the walk-through gate"
     }
-  ],
-  "published": true,
-  "order": 10
+  ]
 }
