@@ -1,7 +1,8 @@
 ---
 layout: layouts/base.njk
 title: About
-description: Meet Dixon’s Quality Fences, an owner-operated fencing company serving Northwest Florida.
+seoTitle: "About Our Pensacola Fence Company"
+description: Meet the locally owned Pensacola fence company providing residential and commercial fencing throughout Northwest Florida.
 permalink: /about/
 ---
 {% set heading = about.title %}
@@ -11,7 +12,7 @@ permalink: /about/
 <section class="section">
   <div class="container split-layout">
     {% set photo = view.aboutPhoto %}
-    <div class="about-visual"><img class="about-main-image" src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 800px) 96vw, 550px" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"></div>
+    <div class="about-visual"><img class="about-main-image" src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 800px) 96vw, 550px" alt="{{ photo.alt }}" width="{{ photo.thumbWidth }}" height="{{ photo.thumbHeight }}" loading="lazy"></div>
     <div class="section-copy">
       <h2>{{ about.heading }}</h2>
       {% if site.founded %}<p>Dixon’s Quality Fences was established in {{ site.founded }}.{% if site.experience %} The owner brings {{ site.experience }} to the business.{% endif %}</p>{% endif %}

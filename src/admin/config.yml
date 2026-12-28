@@ -365,6 +365,17 @@ collections:
   - name: estimatePrompt
     label: Estimate guidance
     widget: text
+  - name: sections
+    label: Additional service information
+    widget: list
+    required: false
+    fields:
+    - name: heading
+      label: Heading
+      widget: string
+    - name: body
+      label: Text
+      widget: text
   file: src/_data/services.json
   format: json
   editor:

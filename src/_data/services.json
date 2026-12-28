@@ -12,7 +12,25 @@
       "Layout, height, and grade considerations"
     ],
     "heading": "New fences and gates",
-    "estimatePrompt": "Tell us the project location, approximate fence length, desired height and where you’d like gates. Photos of the yard are helpful."
+    "estimatePrompt": "Tell us the project location, approximate fence length, desired height and where you’d like gates. Photos of the yard are helpful.",
+    "sections": [
+      {
+        "heading": "Planning your new fence",
+        "body": "Start with how you use your property: privacy for a backyard, a boundary for pets, or access around a commercial site. We discuss height, materials, gate widths and the fence line before work begins. Slopes, existing landscaping and access for equipment all affect the layout."
+      },
+      {
+        "heading": "Choosing materials",
+        "body": "Wood is a versatile choice for privacy and custom gates. Aluminum offers open sightlines; chain link provides a practical boundary; vinyl offers a different look and maintenance profile. We can help compare those options against your priorities rather than assuming one material fits every yard."
+      },
+      {
+        "heading": "What affects your estimate?",
+        "body": "Fence length, height, materials, posts, gates, terrain, access and removal of an existing fence all affect the scope. Share measurements and photos if available. We handle permits when required and discuss the details during the estimate."
+      },
+      {
+        "heading": "Northwest Florida considerations",
+        "body": "Rain, sun exposure and storms are worth considering when choosing materials and hardware. Tell us about drainage, coastal exposure and nearby structures so we can plan a fence that suits the site."
+      }
+    ]
   },
   {
     "title": "Fence replacement",
@@ -27,7 +45,25 @@
       "Removal planning and gate access"
     ],
     "heading": "Replacing an existing fence",
-    "estimatePrompt": "Tell us which sections need replacement, any changes you’re considering, and the project location. Photos of the existing fence are helpful."
+    "estimatePrompt": "Tell us which sections need replacement, any changes you’re considering, and the project location. Photos of the existing fence are helpful.",
+    "sections": [
+      {
+        "heading": "When replacement makes sense",
+        "body": "A fence with multiple failing posts, widespread decay or damaged sections may need more than a patch. We review its condition and discuss whether replacing individual sections or the entire run is the better fit."
+      },
+      {
+        "heading": "Keep the layout or update it",
+        "body": "Replacement is an opportunity to reconsider privacy, gate access, height and material. We can discuss whether the existing layout is appropriate and what changes would improve everyday use."
+      },
+      {
+        "heading": "Removal and preparation",
+        "body": "Let us know about the existing fence, site access, nearby landscaping and any sections you need to keep. We coordinate the removal plan with the replacement and discuss disposal arrangements before work begins."
+      },
+      {
+        "heading": "Planning an estimate",
+        "body": "Photos of both sides, approximate fence length, gate locations and your desired material help us understand the job. We discuss the scope and any permit requirements during the estimate."
+      }
+    ]
   },
   {
     "title": "Fence repair",
@@ -42,7 +78,25 @@
       "Repair-versus-replacement guidance"
     ],
     "heading": "Repairing damaged or worn fencing",
-    "estimatePrompt": "Send photos of the damaged sections or gate, along with the project location and a description of the problem."
+    "estimatePrompt": "Send photos of the damaged sections or gate, along with the project location and a description of the problem.",
+    "sections": [
+      {
+        "heading": "Common fence problems",
+        "body": "Leaning sections, loose pickets, damaged rails, posts that no longer support the fence and gates that drag or fail to latch can all interfere with normal use. We assess the visible damage and the parts that support the affected section."
+      },
+      {
+        "heading": "Repair or replace?",
+        "body": "A localized problem may be repairable when the surrounding fence is sound. Widespread deterioration or several failing posts may make replacement more practical. The condition of the materials and access to the damaged area help determine the options."
+      },
+      {
+        "heading": "Storm and weather damage",
+        "body": "After severe weather, photograph damaged sections from a safe location. Let us know whether the damage affects a gate, boundary or a larger run. We can discuss repair options when the property is safe to access."
+      },
+      {
+        "heading": "What to share for an estimate",
+        "body": "Send the city or ZIP code, photos of the damage, fence material and approximate length of the affected section. Mention any access constraints and whether the fence needs to contain pets or secure an area."
+      }
+    ]
   },
   {
     "title": "Fence removal",
@@ -57,6 +111,227 @@
       "Standalone removal or replacement project"
     ],
     "heading": "Removing existing fencing",
-    "estimatePrompt": "Tell us where the fence is located, what it’s made of and approximately how much needs to be removed."
+    "estimatePrompt": "Tell us where the fence is located, what it’s made of and approximately how much needs to be removed.",
+    "sections": [
+      {
+        "heading": "Removal as a standalone service",
+        "body": "An unwanted fence may need to come down even when you do not plan to install a new one. We discuss the material, posts, access and nearby landscaping to determine the scope of removal."
+      },
+      {
+        "heading": "Preparing for replacement",
+        "body": "If you intend to install a new fence, coordinating removal and installation can simplify planning. We discuss whether the existing layout will stay the same and where you want access points."
+      },
+      {
+        "heading": "Protecting surrounding features",
+        "body": "Tell us about garden beds, structures, gates, neighboring fences and any areas that need to remain intact. The property’s layout and access affect the removal plan."
+      },
+      {
+        "heading": "Disposal and estimate details",
+        "body": "We discuss disposal arrangements before work begins. Photos, fence length, material, post condition and site access help us understand the job and prepare an estimate."
+      }
+    ]
+  },
+  {
+    "title": "Wood fencing",
+    "slug": "wood-fencing",
+    "summary": "Natural wood fencing for privacy, property boundaries and matching custom gates.",
+    "detail": "Wood offers flexibility in height, style and layout. We discuss cedar and other exterior-grade wood options, framing and gate placement based on the property.",
+    "icon": "fence",
+    "features": [
+      "Wood privacy and boundary fencing",
+      "Custom gate layout",
+      "Different heights and styles",
+      "Replacement and repair options"
+    ],
+    "heading": "Wood fence installation",
+    "estimatePrompt": "Send your city or ZIP code, approximate measurements, preferred fence height and photos of the property if available. We’ll discuss your options.",
+    "sections": [
+      {
+        "heading": "Wood styles and appearance",
+        "body": "Dog-ear pickets and different fence heights can provide privacy while keeping the front or side yard more open. A matching gate can tie the layout together. Review our completed cedar projects for examples of these decisions."
+      },
+      {
+        "heading": "Maintenance and exposure",
+        "body": "Wood changes over time with sun, moisture and normal weathering. Discuss finish options, ground conditions, drainage and upkeep when selecting materials."
+      },
+      {
+        "heading": "Planning your estimate",
+        "body": "Tell us about length, desired height, gates and any existing fence. Photos help us understand the grade and nearby landscaping."
+      }
+    ]
+  },
+  {
+    "title": "Privacy fencing",
+    "slug": "privacy-fencing",
+    "summary": "Privacy fence installation for backyards, patios and outdoor living spaces.",
+    "detail": "We specialize in privacy fencing and custom gates. We can discuss wood or vinyl options and how fence height and layout affect screening and access.",
+    "icon": "fence",
+    "features": [
+      "Backyard privacy",
+      "Wood or vinyl options",
+      "Matching gates",
+      "Layout and height planning"
+    ],
+    "heading": "Privacy fences for outdoor spaces",
+    "estimatePrompt": "Send your city or ZIP code, approximate measurements, preferred fence height and photos of the property if available. We’ll discuss your options.",
+    "sections": [
+      {
+        "heading": "Screening without losing access",
+        "body": "Think about where privacy matters most, such as a patio or a backyard boundary. Different heights can suit different parts of a yard, and gate locations should work with everyday access."
+      },
+      {
+        "heading": "Material and height choices",
+        "body": "Wood and vinyl offer different looks and maintenance needs. Site conditions, local requirements, wind exposure and the desired level of screening should be considered before choosing a design."
+      },
+      {
+        "heading": "Examples of completed work",
+        "body": "Our portfolio shows cedar and pine privacy fences with different heights, framing and gate details. We discuss what is appropriate for your own property during the estimate."
+      }
+    ]
+  },
+  {
+    "title": "Aluminum fencing",
+    "slug": "aluminum-fencing",
+    "summary": "Ornamental aluminum fencing for open sightlines and defined property boundaries.",
+    "detail": "Aluminum is an option for homeowners and businesses who want a defined boundary without a solid privacy screen. We plan panel alignment, grade and access points around the property.",
+    "icon": "fence",
+    "features": [
+      "Ornamental fence layouts",
+      "Front and side yard boundaries",
+      "Grade and access considerations",
+      "Residential and commercial work"
+    ],
+    "heading": "Aluminum fence installation",
+    "estimatePrompt": "Send your city or ZIP code, approximate measurements, preferred fence height and photos of the property if available. We’ll discuss your options.",
+    "sections": [
+      {
+        "heading": "Open layouts",
+        "body": "An open panel design preserves views of the surrounding yard. Consider how the fence will meet driveways, landscaping and existing structures."
+      },
+      {
+        "heading": "Grade and gates",
+        "body": "Sloped ground can affect panel alignment and the gaps beneath a fence. Gate locations and widths should accommodate everyday access. Our portfolio includes a black aluminum fence that follows a sloped lawn."
+      },
+      {
+        "heading": "Planning the work",
+        "body": "Share the approximate boundary length, desired height and gate locations. We can review the property and material options before agreeing on the scope."
+      }
+    ]
+  },
+  {
+    "title": "Vinyl fencing",
+    "slug": "vinyl-fencing",
+    "summary": "Vinyl fence installation for privacy and property boundaries.",
+    "detail": "Vinyl fencing comes in a variety of styles and can suit properties where the owner wants a consistent appearance and a different maintenance profile from wood.",
+    "icon": "fence",
+    "features": [
+      "Privacy and boundary options",
+      "Height and style planning",
+      "Gate locations",
+      "Replacement options"
+    ],
+    "heading": "Vinyl fence installation",
+    "estimatePrompt": "Send your city or ZIP code, approximate measurements, preferred fence height and photos of the property if available. We’ll discuss your options.",
+    "sections": [
+      {
+        "heading": "Compare vinyl with wood",
+        "body": "Consider appearance, cleaning, cost, repair options and the amount of screening you want. We discuss the material selection with you based on your property."
+      },
+      {
+        "heading": "Site conditions",
+        "body": "Ground conditions, wind exposure, slopes and gate access inform the fence layout. Tell us about drainage and structures near the proposed fence line."
+      },
+      {
+        "heading": "What affects an estimate",
+        "body": "Length, panel style, height and gate count affect the scope, as does removing an existing fence. Contact us to review the options available for your project."
+      }
+    ]
+  },
+  {
+    "title": "Chain link fencing",
+    "slug": "chain-link-fencing",
+    "summary": "Practical chain link fencing for residential and commercial property boundaries.",
+    "detail": "Chain link provides an open boundary where visibility and practical access matter. We discuss the height, layout and gates based on how the property is used.",
+    "icon": "fence",
+    "features": [
+      "Residential property boundaries",
+      "Commercial fence layouts",
+      "Open visibility",
+      "Gate and access planning"
+    ],
+    "heading": "Chain link fence installation",
+    "estimatePrompt": "Send your city or ZIP code, approximate measurements, preferred fence height and photos of the property if available. We’ll discuss your options.",
+    "sections": [
+      {
+        "heading": "Choosing a layout",
+        "body": "Consider what the fence needs to enclose and how people or equipment enter and exit. The site grade and existing boundaries help determine the layout."
+      },
+      {
+        "heading": "Privacy and material alternatives",
+        "body": "Chain link is an open fence rather than a solid privacy screen. If screening is important, we can discuss wood or vinyl fencing as alternatives."
+      },
+      {
+        "heading": "Estimate details",
+        "body": "Tell us the length, height, property use, access needs and whether an existing fence must be removed. We can review those details during the estimate."
+      }
+    ]
+  },
+  {
+    "title": "Custom gates",
+    "slug": "custom-gates",
+    "summary": "Custom wooden gates and access points planned with your fence layout.",
+    "detail": "A gate should work with your fence, access needs and the surrounding grade. We discuss gate width, hardware and placement as part of installation or repair.",
+    "icon": "fence",
+    "features": [
+      "Custom wood gates",
+      "Walk-through access",
+      "Gate alignment and hardware",
+      "Existing gate repair"
+    ],
+    "heading": "Custom fence gates",
+    "estimatePrompt": "Send your city or ZIP code, approximate measurements, preferred fence height and photos of the property if available. We’ll discuss your options.",
+    "sections": [
+      {
+        "heading": "Planning everyday access",
+        "body": "Think about whether you need pedestrian access, room for yard equipment or entry around the side of your home. Gate width and swing direction need to fit the space."
+      },
+      {
+        "heading": "Hardware and framing",
+        "body": "The surrounding fence and posts, gate frame, hinges and latch all influence how the gate works. We assess those parts when planning a new gate or reviewing an existing one."
+      },
+      {
+        "heading": "See our work",
+        "body": "Our cedar and waterfront fence projects include matching walk-through gates. Share photos of your own access point and the fence material when requesting an estimate."
+      }
+    ]
+  },
+  {
+    "title": "Commercial fencing",
+    "slug": "commercial-fencing",
+    "summary": "Fencing solutions for commercial properties throughout the Pensacola area.",
+    "detail": "We install, repair, replace and remove fencing for commercial as well as residential properties. We discuss the property’s use, layout, materials and access requirements before estimating the work.",
+    "icon": "fence",
+    "features": [
+      "Commercial property boundaries",
+      "Wood, aluminum, vinyl and chain link options",
+      "Gate access planning",
+      "Repair and replacement"
+    ],
+    "heading": "Commercial fence installation and repair",
+    "estimatePrompt": "Send your city or ZIP code, approximate measurements, preferred fence height and photos of the property if available. We’ll discuss your options.",
+    "sections": [
+      {
+        "heading": "Plan around business operations",
+        "body": "Tell us how employees, customers and equipment access the site. Existing fencing, landscaping, parking and operating hours may influence project planning."
+      },
+      {
+        "heading": "Select materials for the property",
+        "body": "Consider visibility, privacy, access and maintenance. We can discuss available materials and whether repair or replacement is appropriate for an existing fence."
+      },
+      {
+        "heading": "Request a project estimate",
+        "body": "Provide the site location, approximate fence length, preferred materials and gate needs, plus any access constraints. We will discuss the scope before work begins."
+      }
+    ]
   }
 ]

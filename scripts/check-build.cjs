@@ -9,6 +9,7 @@ const services = require("../src/_data/services.json");
 const navigation = require("../src/_data/navigation.json");
 const paths = [
   ...navigation.map(item => item.url),
+  "/service-areas/",
   ...projects.map(item => "/projects/" + item.slug + "/"),
   ...services.map(item => "/services/" + item.slug + "/"),
   "/404.html"
@@ -46,7 +47,16 @@ for (const url of paths) {
     for (const candidate of match[1].split(",")) verifyLocal(candidate.trim().split(/\s+/)[0], url);
   }
   check(!/\{\{|\{%/.test(html), url + ": unexpected unrendered template");
-  if (site.url && url !== "/404.html") check(html.includes('rel="canonical"'), url + ": missing canonical");
+  if (site.url && url !== "/404.html") {
+    check(html.includes('rel="canonical" href="'+new URL(url,site.url).href+'"'), url + ": incorrect canonical");
+    check(!/&amp;amp;/.test(html),url+": double-escaped HTML");
+    const schema=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    check(!!schema,url+": missing JSON-LD");
+    if(schema) { try {
+      const graph=JSON.parse(schema[1])["@graph"];
+      check(Array.isArray(graph)&&graph.length>0,url+": empty schema graph");
+    } catch {check(false,url+": invalid JSON-LD");} }
+  }
 }
 for (const project of projects) {
   check(project.photos.length > 0, project.slug + ": missing gallery photos");
@@ -59,6 +69,10 @@ const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
 if (site.url) {
   check(fs.existsSync(path.join(root, "sitemap.xml")), "Missing sitemap");
   check(robots.includes(new URL("/sitemap.xml", site.url).href), "Sitemap missing from robots.txt");
+  const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
+  const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  check(locations.length===paths.length-1 && new Set(locations).size===locations.length,"Sitemap page count or duplicate mismatch");
+  for(const url of paths.filter(p=>p!=="/404.html")) check(locations.includes(new URL(url,site.url).href),"Sitemap missing "+url);
 } else {
   check(!fs.existsSync(path.join(root, "sitemap.xml")), "Unexpected sitemap without canonical URL; clean and rebuild.");
 }

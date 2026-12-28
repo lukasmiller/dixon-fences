@@ -1,0 +1,11 @@
+const assert = require("node:assert/strict");
+const {changedUrls,sitemapPages}=require("./indexnow.cjs");
+const origin="https://dixonsqualityfences.com";
+const current=sitemapPages("_site",origin);
+assert(current.size>=15);
+assert.deepEqual(changedUrls(current,current),[]);
+assert.equal(changedUrls(current,new Map()).length,current.size);
+const before=new Map([["a","same"],["b","old"],["removed","x"]]);
+const after=new Map([["a","same"],["b","new"],["added","y"]]);
+assert.deepEqual(changedUrls(after,before),["b","added","removed"]);
+console.log("IndexNow URL comparison tests passed");

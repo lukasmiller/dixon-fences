@@ -2,7 +2,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="{{ site.name }} home">
-      <img src="/assets/img/header-logo.webp" alt="{{ site.name }}" width="720" height="240">
+      <img src="{{ view.logo.src }}" srcset="{{ view.logo.srcset }}" sizes="(max-width: 540px) 170px, (max-width: 1000px) 185px, 218px" alt="{{ site.name }}" width="720" height="240">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
       <span></span><span></span><span></span>

@@ -1,7 +1,7 @@
 <section class="page-hero">
   <div class="container">
     {% if breadcrumb %}
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{% if parentUrl %}<a href="{{ parentUrl }}">{{ parentTitle }}</a><span aria-hidden="true">/</span>{% endif %}<span aria-current="page">{{ title }}</span></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{% if parentUrl %}<a href="{{ parentUrl }}">{{ parentTitle }}</a><span aria-hidden="true">/</span>{% endif %}<span aria-current="page">{{ project.title if project else (service.title if service else title) }}</span></nav>
     {% endif %}
     {% if eyebrow %}<p class="eyebrow eyebrow-light">{{ eyebrow }}</p>{% endif %}
     <h1>{{ heading or title }}</h1>

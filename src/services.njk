@@ -1,7 +1,8 @@
 ---
 layout: layouts/base.njk
 title: Services
-description: Residential and commercial fence installation, replacement, repair and removal in Northwest Florida.
+seoTitle: "Fencing Services in Pensacola, FL"
+description: Explore fence installation, replacement, repair and removal in Pensacola, FL, plus wood, vinyl, aluminum and chain link fencing.
 permalink: /services/
 ---
 {% set heading = "Fencing services" %}
@@ -10,7 +11,7 @@ permalink: /services/
 {% include "partials/page-hero.njk" %}
 <section class="section">
   <div class="container service-list">
-    {% for service in services %}
+    {% for service in view.coreServices %}
     <article class="service-row">
       <div class="service-row-art" aria-hidden="true">{% include "partials/service-icon.njk" %}</div>
       <div><h2>{{ service.title }}</h2><p>{{ service.summary }}</p><a class="underlined-link" href="/services/{{ service.slug }}/">Learn about {{ service.title | lower }} <span aria-hidden="true">→</span></a></div>
@@ -22,7 +23,11 @@ permalink: /services/
   <div class="section-heading"><div><h2>Fencing materials</h2></div><p>Choose from a range of materials for residential and commercial properties.</p></div>
   <div class="material-grid">
     {% for material in view.materials %}
-    <article>{% if material.photo %}<img src="{{ material.photo.thumb }}" srcset="{{ material.photo.srcset }}" sizes="(max-width: 540px) 90vw, 550px" width="{{ material.photo.width }}" height="{{ material.photo.height }}" alt="{{ material.photo.alt }}" loading="lazy">{% endif %}<div><h3>{{ material.name }}</h3><p>{{ material.description }}</p>{% if material.project %}<a class="underlined-link" href="/projects/{{ material.project }}/">View a project <span aria-hidden="true">→</span></a>{% endif %}</div></article>
+    <article>{% if material.photo %}<img src="{{ material.photo.thumb }}" srcset="{{ material.photo.srcset }}" sizes="(max-width: 540px) 90vw, 550px" width="{{ material.photo.thumbWidth }}" height="{{ material.photo.thumbHeight }}" alt="{{ material.photo.alt }}" loading="lazy">{% endif %}<div><h3>{{ material.name }}</h3><p>{{ material.description }}</p>{% if material.project %}<a class="underlined-link" href="/projects/{{ material.project }}/">View a project <span aria-hidden="true">→</span></a>{% endif %}</div></article>
     {% endfor %}
   </div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="section-heading"><div><h2>Explore fence types and specialty services</h2></div></div>
+  <div class="value-grid">{% for service in view.specialtyServices %}<article><h3><a href="/services/{{ service.slug }}/">{{ service.title }}</a></h3><p>{{ service.summary }}</p><a class="underlined-link" href="/services/{{ service.slug }}/">Learn more <span aria-hidden="true">→</span></a></article>{% endfor %}</div>
 </div></section>

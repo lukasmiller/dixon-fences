@@ -9,3 +9,10 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
+
+/assets/img/optimized/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/deployment-revision.txt
+  Cache-Control: no-store
+  X-Robots-Tag: noindex

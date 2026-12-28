@@ -38,4 +38,33 @@ See [CMS-SETUP.md](CMS-SETUP.md) for deploying and configuring authentication, a
 
 The npm-pinned Sveltia CMS distribution is copied into the build output. It is not fetched from a third-party CDN at runtime. Keep dependencies current and test upgrades before deploying. The CMS makes GitHub commits rather than directly changing live Cloudflare files. If a build fails, the previous successful deployment stays live.
 
-The contact form is deliberately disabled; customers can call or email. Do not activate it without a tested submission endpoint, server-side validation and anti-spam controls.
+The contact form uses a Cloudflare Pages Function, server-side validation and Turnstile. See CONTACT-FORM-SETUP.md for production settings; email and phone remain available as fallbacks.
+
+## SEO and search indexing
+
+The production sitemap includes all service, project and service-area pages.
+The business schema and breadcrumbs are generated from shared website data.
+Maintain the owner-editable business details through Sveltia CMS; additional
+long-form service sections are editable in the Services collection. Keep location
+claims accurate and only publish additional city pages when there is distinct,
+verified local content. No residential address or fictitious reviews are published.
+
+- Verify Google Search Console and Bing Webmaster Tools using the production domain;
+  submit `https://dixonsqualityfences.com/sitemap.xml` to each.
+- Claim Google Business Profile, Bing Places and Apple Business Connect separately.
+- In Cloudflare, redirect the production `*.pages.dev` hostname to the custom
+  domain using a permanent Bulk Redirect preserving path and query. Confirm
+  preview deployment noindex headers and verify HTTP/WWW redirects. Dashboard
+  rules cannot be applied by this repository.
+- Fonts are served locally from pinned Fontsource packages (SIL OFL licenses are
+  included in the output); generated image variants have content-hashed names and
+  long-lived cache headers.
+
+The IndexNow workflow uses a public domain-verification key (not a secret),
+compares current and previous sitemap HTML outputs on pushes to main, and waits
+for Cloudflare’s production commit marker before submitting added/changed/removed
+URLs. It never submits from a pull request or preview. A manual run on main
+submits the current sitemap if a previous automatic submission failed or was
+superseded. If a previous build fails, resolve that failure or use the manual
+workflow. IndexNow notifications do not guarantee indexing. No Cloudflare
+credentials or new paid services are required.
