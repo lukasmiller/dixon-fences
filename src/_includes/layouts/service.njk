@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
-{% set heading = service.title %}
+{% set heading = service.title + " in Pensacola, FL" %}
 {% set intro = service.summary %}
 {% set breadcrumb = true %}
 {% set parentTitle = "Services" %}
@@ -14,6 +14,9 @@ layout: layouts/base.njk
       <p class="lead">{{ service.detail }}</p>
       <h3>Services include</h3>
       <ul class="check-list">{% for feature in service.features %}<li><span aria-hidden="true">✓</span>{{ feature }}</li>{% endfor %}</ul>
+      {% for section in service.sections %}<h3>{{ section.heading }}</h3><p>{{ section.body }}</p>{% endfor %}
+      <h3>Serving the Pensacola area</h3><p>{{ site.serviceAreaDetail }} <a class="underlined-link" href="/service-areas/">Service areas <span aria-hidden="true">→</span></a></p>
+      {% if view.relatedProjects[service.slug].length %}<h3>Related completed projects</h3><ul>{% for item in view.relatedProjects[service.slug] %}<li><a class="underlined-link" href="/projects/{{ item.slug }}/">{{ item.title }} <span aria-hidden="true">→</span></a></li>{% endfor %}</ul>{% endif %}
       <div class="detail-callout"><h3>Request an estimate</h3><p>{{ service.estimatePrompt }}</p><a class="button button-primary" href="/contact/">Request an estimate <span aria-hidden="true">→</span></a></div>
     </article>
     <aside class="detail-aside"><h2>Other services</h2>

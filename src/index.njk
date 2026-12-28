@@ -1,12 +1,12 @@
 ---
 layout: layouts/base.njk
 title: Home
-description: Owner-operated fence installation, repair, replacement and removal for homes and businesses in Northwest Florida.
+description: Local fence company in Pensacola, FL. Wood, vinyl, aluminum and chain link fencing, custom gates, repairs and replacements.
 permalink: /
 ---
 <section class="hero">
   {% set heroPhoto = view.hero %}
-  <img class="hero-background" src="{{ heroPhoto.src }}" srcset="{{ heroPhoto.srcset }}" sizes="(max-width: 800px) 750px, 100vw" width="{{ heroPhoto.width }}" height="{{ heroPhoto.height }}" alt="" fetchpriority="high" decoding="async">
+  <img class="hero-background" src="{{ heroPhoto.src }}" srcset="{{ heroPhoto.srcset }}" sizes="100vw" width="{{ heroPhoto.width }}" height="{{ heroPhoto.height }}" alt="" fetchpriority="high" decoding="async">
   <div class="container hero-layout">
     <div class="hero-content">
       <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Serving {{ site.serviceArea }}</p>
@@ -28,7 +28,7 @@ permalink: /
       <p>{{ homepage.servicesIntro }}</p>
     </div>
     <div class="service-grid">
-      {% for service in services %}
+      {% for service in view.coreServices %}
       <article class="service-card">
         <div class="service-icon" aria-hidden="true">{% include "partials/service-icon.njk" %}</div>
         <h3>{{ service.title }}</h3>
@@ -37,6 +37,7 @@ permalink: /
       </article>
       {% endfor %}
     </div>
+    <div class="section-end-link"><a class="underlined-link" href="/services/">Explore all fence types and services <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -56,12 +57,12 @@ permalink: /
 <section class="section section-about">
   <div class="container split-layout">
     <div class="about-visual">
-      {% set photo = view.homeAbout %}<img class="about-main-image" src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 800px) 96vw, 550px" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
+      {% set photo = view.homeAbout %}<img class="about-main-image" src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 800px) 96vw, 550px" alt="{{ photo.alt }}" width="{{ photo.thumbWidth }}" height="{{ photo.thumbHeight }}" loading="lazy" decoding="async">
     </div>
     <div class="section-copy">
       <p class="eyebrow">About Dixon’s Quality Fences</p>
       <h2>{{ homepage.aboutHeading }}</h2>
-      {% for paragraph in homepage.aboutParagraphs %}<p>{{ paragraph }}</p>{% endfor %}<p>{{ site.serviceAreaDetail }}</p>
+      {% for paragraph in homepage.aboutParagraphs %}<p>{{ paragraph }}</p>{% endfor %}<p>{{ site.serviceAreaDetail }}</p><p><a class="underlined-link" href="/service-areas/">Explore our service area <span aria-hidden="true">→</span></a></p>
       <a class="underlined-link" href="/about/">About us <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -82,7 +83,7 @@ permalink: /
   <div class="container faq-layout">
     <div class="faq-intro"><h2>Frequently asked questions</h2><a class="underlined-link" href="/contact/">Contact us <span aria-hidden="true">→</span></a></div>
     <div class="faq-list">
-      <details><summary>What areas do you serve?</summary><p>{{ site.serviceAreaDetail }}</p></details>
+      <details><summary>What areas do you serve?</summary><p>{{ site.serviceAreaDetail }}</p><p><a class="underlined-link" href="/service-areas/">Explore our service area <span aria-hidden="true">→</span></a></p></details>
       <details><summary>Do you offer free estimates?</summary><p>{{ site.estimatePolicy }}</p></details>
       {% for faq in faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}
       {% if site.warranty %}<details><summary>Do you offer a warranty?</summary><p>{{ site.warranty }}</p></details>{% endif %}

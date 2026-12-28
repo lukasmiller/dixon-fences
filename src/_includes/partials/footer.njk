@@ -6,11 +6,11 @@
     </div>
     <div>
       <h2>Explore</h2>
-      <ul>{% for item in navigation %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul>
+      <ul>{% for item in navigation %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}<li><a href="/service-areas/">Service areas</a></li></ul>
     </div>
     <div>
       <h2>Services</h2>
-      <ul>{% for service in services %}<li><a href="/services/{{ service.slug }}/">{{ service.title }}</a></li>{% endfor %}</ul>
+      <ul>{% for service in view.coreServices %}<li><a href="/services/{{ service.slug }}/">{{ service.title }}</a></li>{% endfor %}<li><a href="/services/">All fence types</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>

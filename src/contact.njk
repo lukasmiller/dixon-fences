@@ -1,7 +1,8 @@
 ---
 layout: layouts/base.njk
 title: Contact
-description: Request a fencing estimate from Dixon’s Quality Fences, serving Northwest Florida.
+seoTitle: "Request a Fence Estimate in Pensacola, FL"
+description: Request an installation, repair, replacement or removal estimate from Dixon’s Quality Fences in the Pensacola area.
 permalink: /contact/
 ---
 {% set heading = "Request a fencing estimate" %}
@@ -15,7 +16,7 @@ permalink: /contact/
       <p>Call or email us with a brief description of the work you need and your project location.</p>
       <div class="contact-method"><div><small>Email us</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
       {% if site.phone %}<div class="contact-method"><div><small>Call us</small><a href="tel:{{ site.phone }}">{{ site.phoneDisplay or site.phone }}</a></div></div>{% endif %}
-      <div class="contact-method"><div><small>Based in</small><strong>{{ site.location }}</strong><p>{{ site.serviceAreaDetail }}</p></div></div>
+      <div class="contact-method"><div><small>Based in</small><strong>{{ site.location }}</strong><p>{{ site.serviceAreaDetail }}</p><a class="underlined-link" href="/service-areas/">Service areas</a></div></div>
       {% if site.hours %}<div class="contact-method"><div><small>Business hours</small><strong>{{ site.hours }}</strong></div></div>{% endif %}
       <div class="contact-method"><div><small>Estimates</small><p>{{ site.estimatePolicy }}</p>{% if site.permits %}<p>{{ site.permits }}</p>{% endif %}{% if site.payments %}<p>{{ site.payments }}</p>{% endif %}</div></div>
       {% if site.facebook %}<div class="contact-method"><div><small>Social media</small><a href="{{ site.facebook }}">Find us on Facebook</a></div></div>{% endif %}

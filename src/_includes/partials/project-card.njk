@@ -1,7 +1,7 @@
 {% set cover = project.photos[0] %}
 <a class="project-card" aria-labelledby="project-{{ project.slug }}-title" href="/projects/{{ project.slug }}/">
   <div class="project-image">
-    <img src="{{ cover.thumb }}" srcset="{{ cover.srcset }}" sizes="(max-width: 540px) 90vw, (max-width: 800px) 44vw, (max-width: 1230px) 31vw, 390px" alt="{{ cover.alt }}" loading="lazy" decoding="async" width="{{ cover.width }}" height="{{ cover.height }}">
+    <img src="{{ cover.thumb }}" srcset="{{ cover.srcset }}" sizes="(max-width: 540px) 90vw, (max-width: 800px) 44vw, (max-width: 1230px) 31vw, 390px" alt="{{ cover.alt }}" loading="lazy" decoding="async" width="{{ cover.thumbWidth }}" height="{{ cover.thumbHeight }}">
     <span class="project-open" aria-hidden="true">↗</span>
   </div>
   <div class="project-meta">{{ project.type }} <span aria-hidden="true">·</span> {{ project.location }}</div>

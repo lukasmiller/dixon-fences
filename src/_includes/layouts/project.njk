@@ -13,7 +13,7 @@ layout: layouts/base.njk
   <div class="container project-detail">
     <figure class="project-detail-image">
       <a class="gallery-link" href="{{ cover.src }}" data-gallery="project" data-caption="{{ cover.caption }}" aria-label="Enlarge photo: {{ cover.alt }}">
-        <img src="{{ cover.thumb }}" srcset="{{ cover.srcset }}" sizes="(max-width: 800px) 96vw, 600px" alt="{{ cover.alt }}" width="{{ cover.width }}" height="{{ cover.height }}" decoding="async">
+        <img src="{{ cover.thumb }}" srcset="{{ cover.srcset }}" sizes="(max-width: 800px) 96vw, 600px" alt="{{ cover.alt }}" width="{{ cover.thumbWidth }}" height="{{ cover.thumbHeight }}" decoding="async">
         <span class="gallery-enlarge" aria-hidden="true">↗</span>
       </a>
       <figcaption>{{ cover.caption }}</figcaption>
@@ -24,6 +24,7 @@ layout: layouts/base.njk
       {% if project.highlights.length %}<h3>Project highlights</h3>
       <ul class="check-list project-highlights">{% for item in project.highlights %}<li><span aria-hidden="true">✓</span>{{ item }}</li>{% endfor %}</ul>{% endif %}
       {% if project.specs.length %}<dl class="project-specs">{% for spec in project.specs %}<div><dt>{{ spec.label }}</dt><dd>{{ spec.value }}</dd></div>{% endfor %}</dl>{% endif %}
+      {% if project.relatedServices.length %}<h3>Related fencing services</h3><ul>{% for item in project.relatedServices %}<li><a class="underlined-link" href="/services/{{ item.slug }}/">{{ item.title }} <span aria-hidden="true">→</span></a></li>{% endfor %}</ul>{% endif %}
       <a class="button button-primary" href="/contact/">Request an estimate <span aria-hidden="true">→</span></a>
     </article>
   </div>
@@ -34,7 +35,7 @@ layout: layouts/base.njk
     <div class="section-heading"><div><h2>Project photos</h2></div><p>Select any photo to view it larger.</p></div>
     <div class="gallery-grid" data-count="{{ project.photos.length - 1 }}">
       {% for photo in project.photos %}{% if not loop.first %}
-      <figure><a class="gallery-link" data-gallery="project" data-caption="{{ photo.caption }}" href="{{ photo.src }}" aria-label="Enlarge photo: {{ photo.alt }}"><img src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 540px) 90vw, {% if project.photos.length == 2 %}(max-width: 800px) 90vw, 650px{% else %}(max-width: 800px) 44vw, {% if project.photos.length == 5 %}(max-width: 1230px) 23vw, 280px{% elif project.photos.length == 4 %}(max-width: 1230px) 31vw, 380px{% else %}(max-width: 1230px) 44vw, 570px{% endif %}{% endif %}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async"><span class="gallery-enlarge" aria-hidden="true">↗</span></a><figcaption>{{ photo.caption }}</figcaption></figure>
+      <figure><a class="gallery-link" data-gallery="project" data-caption="{{ photo.caption }}" href="{{ photo.src }}" aria-label="Enlarge photo: {{ photo.alt }}"><img src="{{ photo.thumb }}" srcset="{{ photo.srcset }}" sizes="(max-width: 540px) 90vw, {% if project.photos.length == 2 %}(max-width: 800px) 90vw, 650px{% else %}(max-width: 800px) 44vw, {% if project.photos.length == 5 %}(max-width: 1230px) 23vw, 280px{% elif project.photos.length == 4 %}(max-width: 1230px) 31vw, 380px{% else %}(max-width: 1230px) 44vw, 570px{% endif %}{% endif %}" alt="{{ photo.alt }}" width="{{ photo.thumbWidth }}" height="{{ photo.thumbHeight }}" loading="lazy" decoding="async"><span class="gallery-enlarge" aria-hidden="true">↗</span></a><figcaption>{{ photo.caption }}</figcaption></figure>
       {% endif %}{% endfor %}
     </div>
     <div class="section-end-link"><a class="underlined-link" href="/projects/"><span aria-hidden="true">←</span> All projects</a></div>

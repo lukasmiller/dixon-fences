@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: Service areas
+seoTitle: "Fence Company Serving Pensacola, Pace & Milton, FL"
+description: "Dixon’s Quality Fences serves Pensacola and Northwest Florida. Ask about installation, repairs and free estimates within our stated service radius."
+permalink: /service-areas/
+---
+{% set heading = "Fencing services across Northwest Florida" %}
+{% set intro = site.serviceAreaDetail %}
+{% set breadcrumb = true %}
+{% include "partials/page-hero.njk" %}
+<section class="section"><div class="container detail-layout">
+  <article class="detail-main">
+    <h2>Based in Pensacola, serving nearby communities</h2>
+    <p>We work with residential and commercial customers to install, repair, replace or remove fencing. Our owner operates the business locally and works directly on each project.</p>
+    <h3>Pensacola</h3><p>From wood privacy fences to aluminum boundaries and custom gates, see examples of our work in the <a class="underlined-link" href="/projects/">completed projects portfolio</a>.</p>
+    <h3>Pace and Milton</h3><p>We welcome inquiries from Pace and Milton and the surrounding Northwest Florida area. Send your city or ZIP code so we can confirm availability for the specific job.</p>
+    <h3>Estimates and availability</h3><p>{{ site.estimatePolicy }}</p><p>Include the proposed fence length, material, height, gate locations and photos of the property if available. We’ll discuss access, the scope of work and permits when required.</p>
+    <a class="button button-primary" href="/contact/">Request an estimate <span aria-hidden="true">→</span></a>
+  </article>
+  <aside class="detail-aside"><h2>Our services</h2>{% for service in view.coreServices %}<a href="/services/{{ service.slug }}/">{{ service.title }} <span aria-hidden="true">→</span></a>{% endfor %}<a href="/services/">All fence types <span aria-hidden="true">→</span></a></aside>
+</div></section>

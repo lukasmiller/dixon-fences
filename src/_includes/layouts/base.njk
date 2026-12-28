@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="{{ site.primaryColor }}">
-  {% set pageTitle = site.homeTitle if title == "Home" else title + " | " + site.shortName %}
+  {% set pageTitle = site.homeTitle if title == "Home" else ((project.title + " in " + project.location + " | " + site.shortName) if project else ((service.title + " in Pensacola, FL | " + site.shortName) if service else ((seoTitle + " | " + site.shortName) if seoTitle else title + " | " + site.shortName))) %}
+  {% set pageDescription = project.intro if project else (service.summary + " Serving Pensacola and Northwest Florida." if service else description or site.description) %}
   <title>{{ pageTitle }}</title>
-  <meta name="description" content="{{ description or site.description }}">
+  <meta name="description" content="{{ pageDescription }}">
   {% if title == "Page not found" %}<meta name="robots" content="noindex">{% endif %}
   <meta property="og:title" content="{{ pageTitle }}">
-  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:description" content="{{ pageDescription }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.shortName }}">
   <meta property="og:locale" content="en_US">
@@ -21,15 +22,14 @@
   <meta property="og:image:alt" content="{{ socialPhoto.alt }}">
   <meta name="twitter:card" content="summary_large_image">
   {% endif %}
-  {% if page.url == "/" %}
-  <script type="application/ld+json">{{ site | businessJsonLd | safe }}</script>
+  {% if site.url and page.url != "/404.html" %}
+  <script type="application/ld+json">{{ site | pageJsonLd(page, title, service, project, view.hero) | safe }}</script>
   {% endif %}
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=2">
+  <link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=3">
 </head>
 <body{% if page.url == "/404.html" %} class="error-page"{% endif %}>
   {% include "partials/header.njk" %}

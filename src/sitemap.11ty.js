@@ -11,6 +11,7 @@ module.exports = class {
     if (!site.url) return "";
     const paths = new Set([
       ...navigation.map(item => item.url),
+      "/service-areas/",
       ...view.projects.map(item => "/projects/" + item.slug + "/"),
       ...services.map(item => "/services/" + item.slug + "/")
     ]);

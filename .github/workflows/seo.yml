@@ -1,0 +1,58 @@
+name: Site checks and IndexNow
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/test-contact.cjs && node scripts/test-contact-client.cjs
+      - run: node scripts/test-indexnow.cjs
+  indexnow:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build previous revision (when available)
+        id: previous
+        env:
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" =~ ^[a-f0-9]{40}$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git worktree add --detach "$RUNNER_TEMP/previous-site" "$BEFORE"
+            (cd "$RUNNER_TEMP/previous-site" && npm ci && npm run build)
+            echo "dir=$RUNNER_TEMP/previous-site/_site" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=-" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Notify only after production matches this revision
+        env:
+          PREVIOUS_DIR: ${{ steps.previous.outputs.dir }}
+        run: node scripts/indexnow.cjs _site "$PREVIOUS_DIR" "$GITHUB_SHA"
